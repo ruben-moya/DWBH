@@ -1,0 +1,10 @@
+target/
+node_modules/
+.git/
+logs/
+*.log
+.project
+.classpath
+.factorypath
+.idea/
+.vscode/
