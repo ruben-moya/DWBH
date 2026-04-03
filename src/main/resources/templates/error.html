@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Error</title>
+    <link/>
+    <meta name="description" content=""/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <h2>Error</h2>
+    <hr>
+    <h4 th:if="${statusCode}">Status code: <span th:text="${statusCode}"></span></h4>
+    <p th:text="${errorMessage}"></p>
+    <p th:if="${info}" th:text="${info}"></p>
+
+    <div th:if="${stackTrace}">
+        <h2 class="subtitle">Stack trace</h2>
+        <hr>
+        <pre th:text="${stackTrace}"></pre>
+
+    </div>
+</div>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script></script>
+</th:block>
+</body>
+</html>

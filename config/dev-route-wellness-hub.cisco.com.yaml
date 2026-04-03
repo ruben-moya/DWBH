@@ -1,0 +1,17 @@
+﻿kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: oecd-wellness-hub-dev
+  namespace: oecd-wellness-hub
+spec:
+  host: wellness-hub-alln.cisco.com
+  to:
+    kind: Service
+    name: oecd-wellness-hub-svc
+    weight: 100
+  port:
+    targetPort: web
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: None
+  wildcardPolicy: None

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Survey Question [[${surveyQuestionsModel.getQuestionIndex} + 1]] of [[${surveyQuestionsModel.size}]]</title>
+    <link rel="stylesheet" th:href="@{/css/survey-question.css(v=${@environment.getProperty('build.version')})}"/>
+    <link rel="stylesheet" th:href="@{/css/question-style-circle.css(v=${@environment.getProperty('build.version')})}"/>
+    <link rel="stylesheet" th:href="@{/css/question-style-horizontal.css(v=${@environment.getProperty('build.version')})}"/>
+    <link rel="stylesheet" th:href="@{/css/question-style-vertical.css(v=${@environment.getProperty('build.version')})}"/>
+    <link th:if="${surveyQuestionsModel.getQuestionType.equals('SINGLE_CHOICE_MATRIX')}" rel="stylesheet"
+          th:href="@{/css/question-matrix.css(v=${@environment.getProperty('build.version')})}"/>
+    <link th:if="${surveyQuestionsModel.getQuestionType.equals('CHOICE_ORDERING')}" rel="stylesheet"
+          th:href="@{/css/question-choice_ordering.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description"
+          content="The Digital Well-being Survey collects evidence about digital behaviours and experiences to understand the inequalities and opportunities of digital life for different people."/>
+</head>
+<body th:with="question=${surveyQuestionsModel.getCurrentQuestion()}" th:classappend="${question.getCssClasses()}">
+<style>
+    .question-first-name {
+        display: none;
+    }
+</style>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="ribbon">
+    <div class="ribbon__inner"><span class="icon"><img class="ribbon__icon" width="20" height="20"
+                                                       th:alt="${question.getIndicatorCategory(#locale)} + ' ' + #{icon}"
+                                                       th:src="@{'/images/icon-' + ${question.dimensionName} + '.svg'}"></span><span
+            class="indicator-category"
+            th:text="${question.getIndicatorCategory(#locale)}"></span></div>
+</div>
+<div class="content">
+
+    <form th:action="${flowExecutionUrl}" th:object="${surveyQuestionAnswer}" method="post" autocomplete="off"
+          novalidate>
+        <label th:if="${surveyQuestionsModel.isFirstQuestion()}" class="question-first-name"><input type="text"
+                                                                                         id="question-first-name"
+                                                                                         name="first_name"
+                                                                                         maxlength="50"
+                                                                                         required="required"/></label>
+        <div class="question-content">
+            <div class="question-content__left">
+                <h2 class="title-300" th:text="${question.getQuestion(#locale)}"></h2>
+                <div th:if="${question.getQuestionHint(#locale)}" class="question-hint"
+                     th:text="${question.getQuestionHint(#locale)}"></div>
+            </div>
+            <div class="question-content__right">
+                <div th:switch="${surveyQuestionsModel.getQuestionType}">
+                    <!-- SINGLE CHOICE -->
+                    <div th:case="'SINGLE_CHOICE'"
+                         class="response-options">
+                        <div th:each="option,iterStat : ${question.responseOptions}"
+                             th:class="'response-option option-' + ${iterStat.index}"
+                             th:classappend="${iterStat.first ? 'response-option--first': ''} + ${iterStat.last ? ' response-option--last': ''}">
+                            <label tabindex="0"
+                                   th:with="isCircleStyle=${question.style.name.equals('CIRCLE')}"
+                                   th:attr="autofocus=${iterStat.first ? 'autofocus' : null}, aria-labelledby=${'option-' + (isCircleStyle ? 'id' : 'label') + '-' + iterStat.index}"
+                                   role="radio"
+                                   aria-checked="false">
+
+                                <span class="radio"><input type="radio" th:field="*{selectedOptionIds}"
+                                                           th:value="${option.id}"/></span>
+                                <span class="response-option__label"
+                                      th:text="${option.getLabel(#locale)}" th:id="${'option-label-' + iterStat.index}">Option label</span>
+                                <span class="response-option__id" th:text="${option.id}"
+                                      th:id="${'option-id-' + iterStat.index}">Option id</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- /SINGLE CHOICE -->
+
+                    <!-- SINGLE CHOICE MATRIX -->
+                    <div th:case="${'SINGLE_CHOICE_MATRIX'}"
+                         class="single-choice-matrix">
+                        <div class="top-row-item"></div>
+                        <div class="top-row-item option-text" th:each="option,iterStat : ${question.responseOptions}"
+                             th:text="${option.getLabel(#locale)}" th:id="${'top-row-label-' + iterStat.index}">
+                        </div>
+                        <div class="top-row-item option-text" th:if="${question.includePreferNotToSay}"
+                             th:text="#{survey.question.prefers-not-to-say}" id="top-row-label-prefer-not-to-say">
+                            I prefer not to say
+                        </div>
+                        <th:block th:each="subQuestion,subQuestionIterStat : ${question.matrixSubQuestions}"
+                                  th:if="${surveyQuestionAnswer.matrixSubQuestionAnswers != null && surveyQuestionAnswer.matrixSubQuestionAnswers[subQuestionIterStat.index] != null}">
+                            <div th:text="${subQuestion.getQuestion(#locale)}"
+                                 th:class="'subquestion-text subquestion-' + ${subQuestionIterStat.index}"></div>
+                            <div th:each="option,optionIterStat : ${question.responseOptions}"
+                                 th:class="'response-option option-' + ${optionIterStat.index} + ' subquestion-' + ${subQuestionIterStat.index}"
+                                 th:classappend="${optionIterStat.first ? 'response-option--first': ''} + ${optionIterStat.last ? ' response-option--last': ''}"
+                                 th:attr="data-sub-question-index=${subQuestionIterStat.index}">
+                                <label tabindex="0"
+                                       role="radio"
+                                       aria-checked="false"
+                                       th:attr="autofocus=${subQuestionIterStat.first && optionIterStat.first ? 'autofocus' : null},data-sub-question-index=${subQuestionIterStat.index}, aria-labelledby=${'top-row-label-' + optionIterStat.index}">
+                                    <span class="response-option__id" th:text="${option.id}">Option id</span>
+                                    <span class="response-option__label"
+                                          th:text="${option.getLabel(#locale)}">Option label</span>
+                                    <span class="radio"><input type="radio"
+                                                               th:field="*{matrixSubQuestionAnswers[__${subQuestionIterStat.index}__].selectedOptionIds}"
+                                                               th:value="${option.id}"/></span>
+
+                                </label>
+                            </div>
+
+                            <div class="additional-option additional-option--prefer-not-to-say"
+                                 th:classappend="'subquestion-' + ${subQuestionIterStat.index}"
+                                 th:attr="data-sub-question-index=${subQuestionIterStat.index}"
+                                 th:if="${question.includePreferNotToSay}">
+                                <label tabindex="0" role="checkbox" aria-checked="false"
+                                       aria-labelledby="top-row-label-prefer-not-to-say">
+                                    <span class="additional-option__label"
+                                          th:text="#{survey.question.prefers-not-to-say}">I prefer not to say</span>
+                                    <span class="checkbox">
+                                        <input type="checkbox"
+                                               th:field="*{matrixSubQuestionAnswers[__${subQuestionIterStat.index}__].preferNotToSay}"/>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="error"
+                                 th:if="${#fields.hasErrors('matrixSubQuestionAnswers[__${subQuestionIterStat.index}__].selectedOptionIds')}"
+                                 th:errors="*{matrixSubQuestionAnswers[__${subQuestionIterStat.index}__].selectedOptionIds}">
+                                Error
+                                message
+                                here
+                            </div>
+                        </th:block>
+                    </div>
+
+                    <!-- MULTIPLE CHOICE -->
+                    <div th:case="${'MULTIPLE_CHOICE'}" class="response-options">
+                        <div th:each="option,iterStat : ${question.responseOptions}"
+                             th:class="'response-option option-' + ${iterStat.index}"
+                             th:classappend="${iterStat.first ? 'response-option--first': ''} + ${iterStat.last ? ' response-option--last': ''}">
+                            <label tabindex="0"
+                                   th:attr="autofocus=${iterStat.first ? 'autofocus' : null}, aria-labelledby=${'option-label-' + iterStat.index}"
+                                   role="checkbox"
+                                   aria-checked="false">
+                                <span class="checkbox"><input type="checkbox" th:field="*{selectedOptionIds}"
+                                                              th:value="${option.id}"/></span>
+                                <span class="response-option__label" th:text="${option.getLabel(#locale)}"
+                                      th:id="${'option-label-' + iterStat.index}">Label</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- /MULTIPLE CHOICE -->
+
+                    <!-- CHOICE ORDERING -->
+                    <div id="choice-ordering"
+                         class="choice-ordering-container"
+                         th:case="${'CHOICE_ORDERING'}" role="none">
+                        <div class="column-from">
+                            <div class="choice-ordering-item-container"
+                                 th:each="option,iterStat : ${question.responseOptions}">
+                                <div class="choice-ordering-item" draggable="true" th:id="'option-' + ${option.id}"
+                                     tabindex="0" th:attr="autofocus=${iterStat.first ? 'autofocus' : null}"
+                                     role="button">
+                                <span class="checkbox"><input type="checkbox" th:field="*{selectedOptionIds}"
+                                                              th:value="${option.id}"/></span>
+                                    <img th:src="@{/images/icon-drag.svg}" alt="Drag icon" width="24" height="24"/>
+                                    <div class="choice-ordering-item__text"
+                                         th:text="${option.getLabel(#locale)}"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column-to">
+                            <div class="sortable choice-ordering-dropzone"
+                                 th:each="option,optionStat : ${question.responseOptions}">
+                                <div class="dropzone-index" th:text="${optionStat.index + 1} + '.'"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /CHOICE ORDERING -->
+
+                    <p th:case="*" th:text="#{survey.question.question-not-supported}">Question type is not
+                        supported.</p>
+
+                    <th:block
+                            th:unless="${question.type.name.equals('SINGLE_CHOICE_MATRIX')}">
+
+                        <div th:if="${question.includeOther}"
+                             class="additional-option additional-option--include-other">
+                            <label tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-other">
+                                <span class="checkbox"><input type="checkbox" th:field="*{other}"/></span>
+                                <span class="response-option__label" th:text="#{survey.question.other}"
+                                      id="label-other"></span>
+                            </label>
+
+                            <label class="response-option__other-text is-hidden" tabindex="0"
+                            ><span th:text="#{survey.question.please-specify}">Please
+                                specify:</span>
+                                <input tabindex="0" type="text" th:field="*{otherText}"
+                                       th:maxlength="${question.otherMaxLength}"/>
+                            </label>
+                        </div>
+
+                        <div th:if="${question.includeNotApplicable}"
+                             class="additional-option additional-option--not-applicable">
+                            <label tabindex="0" role="checkbox" aria-checked="false"
+                                   aria-labelledby="label-not-applicable">
+                                <span class="checkbox"><input type="checkbox" th:field="*{notApplicable}"/></span>
+                                <span class="response-option__label" th:text="#{survey.question.not-applicable}"
+                                      id="label-not-applicable"></span>
+                            </label>
+                        </div>
+
+                        <div th:if="${question.includePreferNotToSay}"
+                             class="additional-option additional-option--prefer-not-to-say">
+                            <label tabindex="0" role="checkbox" aria-checked="false"
+                                   aria-labelledby="label-prefer-not-to-say">
+                                <span class="checkbox"><input type="checkbox" th:field="*{preferNotToSay}"
+                                                              th:value="true"/></span>
+                                <span class="response-option__label"
+                                      th:text="#{survey.question.prefers-not-to-say}"
+                                      id="label-prefer-not-to-say"></span>
+                            </label>
+                        </div>
+                    </th:block>
+                    <div th:if="${question.getFootnote(#locale)}" class="footnote"
+                         th:utext="${question.getFootnote(#locale)}">Footnote here
+                    </div>
+                    <div class="error"
+                         th:if="${#fields.hasErrors('selectedOptionIds')}"
+                         th:errors="*{selectedOptionIds}">Error message here
+                    </div>
+                    <div class="error"
+                         th:if="${#fields.hasErrors('otherText')}"
+                         th:errors="*{otherText}">Error message here
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="question-footer">
+            <div class="survey-button">
+                <button type="submit" name="_eventId_next"><span th:text="#{survey.question.next-question}">Next question</span><img
+                        th:alt="${#messages.msg('images.icon-arrow-right')}"
+                        th:src="@{/images/icon-blue-arrow-right.svg}" width="24" height="24"></button>
+            </div>
+            <div class="survey-progress" th:attr="data-total-steps=${surveyQuestionsModel.size()}">
+                <th:block th:each="question, iterStat: ${surveyQuestionsModel.surveyQuestionList}"
+                          th:with="isComplete = ${iterStat.index < surveyQuestionsModel.getQuestionIndex},isVisited = ${iterStat.index <= surveyQuestionsModel.getQuestionIndex},isCurrent = ${iterStat.index == surveyQuestionsModel.getQuestionIndex}">
+                    <span th:unless="${iterStat.first}" class="connecting-line"
+                          th:classappend="'dimension-' + ${question.dimensionName} + ${(isVisited ? ' is-visited':'')}"></span>
+                    <span th:class="'survey-step ' + 'dimension-' + ${question.dimensionName}"
+                          th:title="${#messages.msg('survey.question.step', iterStat.index + 1, surveyQuestionsModel.size())} + ' - ' + ${isComplete ? #messages.msg('survey.question.step-completed') : ''} +  ${isCurrent ? #messages.msg('survey.question.step-current') : ''}"
+                          th:classappend="${(isVisited ? ' is-visited':'') + (isComplete ?' is-complete':'')}"
+                    ></span>
+                </th:block>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/document :: modalConfirmation()}">
+</div>
+<script type="module">
+    const input = document.getElementById('question-first-name');
+    const submitButton = document.querySelector('form [type="submit"]');
+    if (input && submitButton) {
+        submitButton.addEventListener('click', (event) => {
+            input.removeAttribute('required');
+        });
+    }
+</script>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script type="module" th:src="@{/js/survey-question.js(v=${@environment.getProperty('build.version')})}"></script>
+    <script th:if="${surveyQuestionsModel.getQuestionType.equals('CHOICE_ORDERING')}" type="module"
+            th:src="@{/js/question-choice_ordering.js(v=${@environment.getProperty('build.version')})}"></script>
+
+</th:block>
+</body>
+</html>

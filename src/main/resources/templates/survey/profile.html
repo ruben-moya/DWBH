@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, true)}">
+    <title>Profile Questions</title>
+    <link rel="stylesheet" th:href="@{/vendor/kendo.default-main.css(v=${@environment.getProperty('build.version')})}"/>
+    <link rel="stylesheet" th:href="@{/css/survey-question.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description"
+          content="The Digital Well-being Survey collects evidence about digital behaviours and experiences to understand the inequalities and opportunities of digital life for different people."/>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content profile">
+    <div class="ribbon">
+
+    </div>
+
+    <form th:action="${flowExecutionUrl}" th:object="${profileQuestionAnswers}" method="post" autocomplete="off"
+          novalidate>
+        <h2 th:text="#{survey.profile.header}" class="title-300">Please tell us more about yourself...</h2>
+        <div class="profile-question" th:each="question,questionsIterStat : ${profileQuestions}">
+            <div class="profile-question__text-container">
+                <div class="profile-question__text" th:text="${question.getQuestion(#locale)}"
+                     th:id="${'question-text-' + questionsIterStat.index}">Question text
+                </div>
+                <div class="profile-question__hint" th:text="${question.getQuestionHint(#locale)}"
+                     th:unless="${question.type.equals(T(com.cisco.gctechops.wellnesshub.enums.QuestionType).FREE_TEXT)}">
+                    Question hint
+                </div>
+            </div>
+            <div th:switch="${question.type}" class="profile-question__options">
+                <!-- SINGLE CHOICE -->
+                <div th:case="${T(com.cisco.gctechops.wellnesshub.enums.QuestionType).SINGLE_CHOICE}">
+                    <div class="dropdown-placeholder"
+                         th:id="'dropdown-placeholder-' + ${questionsIterStat.index}"
+                         th:name="'dropdown-placeholder-' + ${questionsIterStat.index}"
+                         th:attr="validationMessage=#{survey.question.validation.required},data-otherTextRequired-msg=#{survey.question.validation.otherTextRequired},data-question-index=${questionsIterStat.index}"
+                         th:aria-labelledby="'question-text-' + ${questionsIterStat.index}"
+                    >
+                    </div>
+                    <select class="is-hidden"
+                            th:field="*{answers[__${questionsIterStat.index}__].selectedOptionIds}"
+                            th:attr="data-question-index=${questionsIterStat.index},data-sort-options-by-label=${question.sortResponseOptionsForLocale}"
+                            th:aria-labelledby="'question-text-' + ${questionsIterStat.index}"
+                    >
+                        <option value="" th:text="#{survey.profile.select}">Select</option>
+                        <option th:each="option,optionsIterStat : ${question.responseOptions}"
+                                th:value="${option.id}"
+                                th:text="${option.getLabel(#locale)}"
+                                th:class="'response-option option-' + ${optionsIterStat.index}"></option>
+
+                    </select>
+
+                </div>
+                <!-- /SINGLE CHOICE -->
+                <!-- FREE TEXT -->
+                <div th:case="${T(com.cisco.gctechops.wellnesshub.enums.QuestionType).FREE_TEXT}">
+                    <textarea th:field="*{answers[__${questionsIterStat.index}__].textAnswer}"
+                              th:placeholder="${question.getQuestionHint(#locale)}"
+                              th:maxlength="${question.textAnswerMaxLength}"
+                              th:attr="aria-labelledby=${'question-text-' + questionsIterStat.index}">
+                    >
+                    </textarea>
+                </div>
+                <!-- /FREE TEXT -->
+                <p th:case="*" th:text="#{survey.question.question-not-supported}">Question type is not supported.</p>
+
+                <div th:if="${question.includePreferNotToSay}"
+                     class="additional-option additional-option--prefer-not-to-say is-hidden">
+                    <label>
+                                <span class="checkbox"><input type="checkbox"
+                                                              th:field="*{answers[__${questionsIterStat.index}__].preferNotToSay}"
+                                                              th:value="true"/></span>
+                        <span class="response-option__label"
+                              th:text="#{survey.question.prefers-not-to-say}"></span>
+                    </label>
+                </div>
+                <div th:if="${question.includeOther}"
+                     class="additional-option additional-option--include-other">
+                    <label class="is-hidden">
+                        <span class="checkbox"><input type="checkbox"
+                                                      th:field="*{answers[__${questionsIterStat.index}__].other}"/></span>
+                        <span class="response-option__label" th:text="#{survey.question.other}"></span>
+                    </label>
+
+                    <label class="response-option__other-text is-hidden"
+                    >
+                        <input type="text" th:field="*{answers[__${questionsIterStat.index}__].otherText}"
+                               th:placeholder="${question.getOtherOptionHint(#locale)}"
+                               th:maxlength="${question.otherMaxLength}"/>
+                    </label>
+                </div>
+
+                <div class="error"
+                     th:if="${#fields.hasErrors('answers[__${questionsIterStat.index}__].selectedOptionIds')}"
+                     th:errors="*{answers[__${questionsIterStat.index}__].selectedOptionIds}">Error message here
+                </div>
+                <div class="error"
+                     th:if="${#fields.hasErrors('answers[__${questionsIterStat.index}__].otherText')}"
+                     th:errors="*{answers[__${questionsIterStat.index}__].otherText}">Error message here
+                </div>
+                <div class="error"
+                     th:if="${#fields.hasErrors('answers[__${questionsIterStat.index}__].question')}"
+                     th:errors="*{answers[__${questionsIterStat.index}__].question}">Error message here
+                </div>
+            </div>
+        </div>
+        <div class="question-footer">
+            <div class="survey-button">
+                <button type="submit" name="_eventId_submit"><span
+                        th:text="#{survey.profile.submit-form}">Submit form</span><img
+                        th:alt="#{images.icon-submit-checkmark}"
+                        th:src="@{/images/icon-submit-checkmark.svg}" width="25" height="24"></button>
+            </div>
+            <div class="survey-progress" th:attr="data-total-steps=${surveyQuestionsModel.size()}">
+                <th:block th:each="question, iterStat: ${surveyQuestionsModel.surveyQuestionList}">
+                    <span th:unless="${iterStat.first}" class="connecting-line"
+                          th:classappend="'dimension-' + ${question.dimensionName} + ' is-visited'"></span>
+                    <span th:class="'survey-step is-visited is-complete ' + 'dimension-' + ${question.dimensionName}"
+                          th:title="${#messages.msg('survey.question.step', iterStat.index + 1, surveyQuestionsModel.size())} + ' - ' + ${#messages.msg('survey.question.step-completed')}"
+                    ></span>
+                </th:block>
+            </div>
+        </div>
+    </form>
+</div>
+<div th:replace="~{fragments/document :: modalConfirmation()}">
+</div>
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script th:src="@{/vendor/jquery-3.7.1.min.js}"></script>
+    <script th:src="@{/vendor/kendo.custom.survey-profile.min.js}"></script>
+    <script th:inline="javascript">
+        window.translations = {
+            preferNotToSay: /*[[#{survey.question.prefers-not-to-say}]]*/ "I prefer not to say",
+            other: /*[[#{survey.question.other}]]*/ "Other",
+        };
+        window.locale = /*[[${#locale.language}]]*/ "en";
+    </script>
+    <script type="module" th:src="@{/js/survey-profile.js(v=${@environment.getProperty('build.version')})}"></script>
+    <script>
+        const submit = document.querySelector("button[type=submit]");
+        if (submit && gtag_report_conversion) {
+            submit.addEventListener("click", () => {
+                try {
+                    gtag_report_conversion();
+                } catch (e) {
+                    console.error("Error in gtag_report_conversion", e);
+                }
+            });
+        }
+    </script>
+</th:block>
+
+</body>
+</html>

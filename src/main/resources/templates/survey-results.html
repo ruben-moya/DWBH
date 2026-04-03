@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"  th:lang="${#locale.language}">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Survey</title>
+    <link rel="stylesheet" th:href="@{/css/survey-results.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description" content=""/>
+</head>
+<body class="page-results">
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <div class="ribbon">
+
+    </div>
+    <div class="survey-completion">
+        <h1 class="results-header" th:text="#{results.header}">How does your experience compare to others?</h1>
+        <div class="survey-results-buttons">
+            <a th:href="@{/pdf/download-preview/{responseId}(responseId=${responseId})}" class="button" download target="_blank">
+                <img
+                        th:alt="#{images.icon-submit-checkmark}"
+                        th:src="@{/images/icon-download.svg}"
+                        width="24"
+                        height="24">
+                <span
+                        th:text="#{results.download}">Download pdf results</span>
+            </a>
+            <a th:href="@{/digital-well-being-explorer}" class="button">
+                <img
+                        th:alt="#{images.icon-data}"
+                        th:src="@{/images/icon-columns.svg}"
+                        width="24"
+                        height="24"
+                >
+                <span
+                        th:text="#{results.explore}">Explore how digital life affects people</span>
+            </a>
+        </div>
+        <div th:replace="~{fragments/survey-question-stats :: surveyQuestionStats(surveyQuestionStats=${surveyQuestionStats})}">
+        </div>
+
+    </div>
+</div>
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script></script>
+</th:block>
+</body>
+</html>

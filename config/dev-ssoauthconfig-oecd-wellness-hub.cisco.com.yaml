@@ -1,0 +1,35 @@
+﻿apiVersion: cae.openshift.com/v1
+kind: SSOAuthConfig
+metadata:
+  name: wellness-hub-alln.cisco.com
+  namespace: oecd-wellness-hub
+spec:
+  contexts:
+    - context: /probe.html
+      contextMatch: exact
+      policyType: public
+    - context: /
+      contextMatch: prefix
+      policyType: web
+  policy:
+    web:
+      allow:
+        - paths:
+            - path: /
+              pathMatch: prefix
+          when:
+            - kind: accessLevel
+              values:
+                - '4'
+        - paths:
+            - path: /
+              pathMatch: prefix
+          when:
+            - kind: emailId
+              values:
+                - someone@cisco.com
+  provider:
+    cors: application
+    idp: okta
+    sso: platform
+

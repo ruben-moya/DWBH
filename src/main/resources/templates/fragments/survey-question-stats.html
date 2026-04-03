@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html
+        class="no-js"
+         th:lang="${#locale.language}"
+        dir="ltr"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>OECD Digital Well Being Hub</title>
+</head>
+<body>
+<div class="survey-results" th:fragment="surveyQuestionStats(surveyQuestionStats)">
+    <div class="survey-question-stats" th:each="questionStats : ${surveyQuestionStats}"
+         th:with="question=${questionStats.question}" th:classappend="${question.getCssClasses()}">
+        <th:block th:if="${questionStats.hasUserAnswer || questionStats.hasAnswerAnyToMatrixSubquestions}">
+            <div class="stats-left">
+            <span class="icon"><img width="80" height="80"
+                                    th:alt="${questionStats.question.getIndicatorCategory(#locale)} + ' ' + #{icon}"
+                                    th:src="@{${'/images/icon-' + questionStats.question.dimensionName + '.svg'}}"/></span>
+            </div>
+            <div class="stats-right">
+                <!--
+                ##
+                ## NON MATRIX QUESTIONS
+                ##
+                -->
+                <th:block
+                        th:unless="${questionStats.question.type == T(com.cisco.gctechops.wellnesshub.enums.QuestionType).SINGLE_CHOICE_MATRIX}">
+                    <th:block th:if="${questionStats.hasUserAnswer}">
+                        <h2 class="question__text" th:text="${questionStats.question.getQuestion(#locale)}"></h2>
+                        <h3 class="results__text" th:text="#{results.results}"></h3>
+                        <!--
+                        ##
+                        ## SINGLE CHOICE
+                        ##
+                        -->
+                        <th:block
+                                th:if="${question.type == T(com.cisco.gctechops.wellnesshub.enums.QuestionType).SINGLE_CHOICE}"
+                                th:with="userSelectedOptionId=${questionStats.userAnswer.getSelectedOptionId()}">
+                            <div th:if="${question.calculateMedian}" class="response-options-labels">
+                                <span th:each="option,iterStat : ${question.responseOptions}"
+                                      th:class="'response-option-label option-' + ${iterStat.index}"
+                                      th:if="${iterStat.first || iterStat.last}"
+                                      th:text="${option.getLabel(#locale)}"
+                                ></span>
+                            </div>
+                            <ul th:unless="${question.calculateMedian}" class="response-options-list">
+                                <li th:each="optionStats,iterStat : ${questionStats.responseOptionsStats}"
+                                    th:class="'response-option option-' + ${iterStat.index}"
+                                    th:classappend="${optionStats.isEqual(userSelectedOptionId) ? 'your-selection': ''} + ' ' + ${optionStats.percentage < 0.01 ? 'hidden': ''}"
+                                    th:text="${optionStats.optionLabel(#locale)}"
+                                    th:title="${optionStats.isEqual(userSelectedOptionId) ? #messages.msg('results.your-selection'): ''}"
+                                ></li>
+                            </ul>
+
+                            <div class="response-options-bar">
+                            <span th:if="${question.calculateMedian}"
+                                  th:each="option,iterStat : ${question.responseOptions}"
+                                  th:class="'response-option option-' + ${iterStat.index}"
+                                  th:classappend="${option.isLte(questionStats.median) ? 'highlight': ''} + ' ' + ${option.isEqual(userSelectedOptionId) ? 'your-selection': ''}">
+                                  <span th:if="${option.isEqual(userSelectedOptionId)}" class="your-selection__text"
+                                        th:text="#{results.your-selection}"></span>
+                            </span>
+
+                                <span th:unless="${question.calculateMedian}"
+                                      th:each="optionStats,iterStat : ${questionStats.responseOptionsStats}"
+                                      th:class="'response-option option-' + ${iterStat.index}"
+                                      th:style="'width:' + ${optionStats.percentageAsString()}"
+                                      th:classappend="${optionStats.isEqual(userSelectedOptionId) ? 'your-selection': ''} + ' ' + ${optionStats.percentage < 0.01 ? 'hidden': ''}">
+                                <span th:if="${optionStats.isEqual(userSelectedOptionId)}" class="your-selection__text"
+                                      th:text="#{results.your-selection}"></span>
+                            </span>
+                            </div>
+                        </th:block>
+
+                        <!--
+                        ##
+                        ## MULTIPLE CHOICE
+                        ##
+                        -->
+                        <th:block
+                                th:if="${question.type == T(com.cisco.gctechops.wellnesshub.enums.QuestionType).MULTIPLE_CHOICE}"
+                                th:with="userSelectedOptionIds=${questionStats.userAnswer.getSelectedOptionIds()}"
+                        >
+                            <ul class="response-options-list">
+                                <li th:each="option,iterStat : ${question.responseOptions}"
+                                    th:class="'response-option option-' + ${iterStat.index}"
+                                    th:classappend="${option.isOnList(userSelectedOptionIds) ? 'your-selection': ''}"
+                                    th:text="${option.getLabel(#locale)}"
+                                    th:title="${option.isOnList(userSelectedOptionIds) ? #messages.msg('results.your-selection'): ''}"
+                                ></li>
+                            </ul>
+                            <div class="response-options-bar">
+                               <span th:each="optionStats,iterStat : ${questionStats.responseOptionsStats}"
+                                     th:title="${optionStats.percentageAsString()} + ': ' + ${optionStats.optionLabel(#locale)}"
+                                     th:class="'response-option option-' + ${iterStat.index}"
+                                     th:classappend="${optionStats.isOnList(userSelectedOptionIds) ? 'your-selection': ''}"
+                                     th:style="'width:' + ${optionStats.percentageAsString()}">
+                               </span>
+                            </div>
+                            <div class="your-selection__text-container"><span
+                                    th:text="#{results.your-selection}"></span>
+                            </div>
+                        </th:block>
+
+                        <!--
+                        ##
+                        ## CHOICE ORDERING
+                        ##
+                        -->
+                        <th:block
+                                th:if="${question.type == T(com.cisco.gctechops.wellnesshub.enums.QuestionType).CHOICE_ORDERING}">
+                            <p th:text="#{results.others-selected}">Others selected:</p>
+                            <ol class="response-options-list">
+                                <li th:each="optionStats,iterStat : ${questionStats.responseOptionsStats}"
+                                    th:text="${optionStats.optionLabel(#locale)} + ': ' + ${optionStats.scorePercentageAsString}"
+                                    th:class="'response-option option-' + ${iterStat.index}"></li>
+                            </ol>
+                            <p th:text="#{results.your-selections}">Your selections:</p>
+                            <ol class="response-options-list"
+                                th:with="selectedOptionIds=${questionStats.userAnswer.selectedOptionIds}">
+                                <li th:each="selectedOptionId,iterStat : ${selectedOptionIds}"
+                                    th:with="responseOption=${question.getResponseOptionById(selectedOptionId)}"
+                                    th:text="${responseOption?.getLabel(#locale)}"
+                                    th:class="'response-option option-' + ${iterStat.index}"></li>
+                            </ol>
+                        </th:block>
+
+                        <div class="additional-option additional-option--prefer-not-to-say your-selection"
+                             th:if="${questionStats.userAnswer.preferNotToSay}"
+                             th:text="#{survey.question.prefers-not-to-say}"></div>
+                        <div class="additional-option additional-option--other your-selection"
+                             th:if="${questionStats.userAnswer.other}"
+                             th:text="'Other: ' + ${questionStats.userAnswer.otherText}"></div>
+                        <div class="additional-option additional-option--not-applicable your-selection"
+                             th:if="${questionStats.userAnswer.notApplicable}"
+                             th:text="#{survey.question.not-applicable}"></div>
+                    </th:block>
+                </th:block>
+                <!--
+                ##
+                ## SINGLE CHOICE MATRIX
+                ##
+                -->
+                <th:block
+                        th:if="${questionStats.question.type == T(com.cisco.gctechops.wellnesshub.enums.QuestionType).SINGLE_CHOICE_MATRIX}">
+                    <th:block th:if="${questionStats.hasAnswerAnyToMatrixSubquestions}">
+                        <h2 class="question__text" th:text="${questionStats.question.getQuestion(#locale)}"></h2>
+                        <div class="matrix-subquestion"
+                             th:each="subQuestionStats : ${questionStats.matrixSubQuestionsStats}"
+                             th:with="question=${subQuestionStats.question}">
+                            <th:block
+                                    th:with="userSelectedOptionId=${subQuestionStats.userAnswer.getSelectedOptionId()}">
+                                <h3 class="subquestion__text" th:text="${question.getQuestion(#locale)}"></h3>
+                                <h3 class="results__text" th:text="#{results.results}"></h3>
+                                <ul th:unless="${questionStats.question.calculateMedian}" class="response-options-list">
+                                    <li th:each="optionStats,iterStat : ${subQuestionStats.responseOptionsStats}"
+                                        th:class="'response-option option-' + ${iterStat.index}"
+                                        th:classappend="${optionStats.isEqual(userSelectedOptionId) ? 'your-selection': ''} + ' ' + ${optionStats.percentage < 0.01 ? 'hidden': ''}"
+                                        th:text="${optionStats.optionLabel(#locale)}"
+                                        th:title="${optionStats.isEqual(userSelectedOptionId) ? #messages.msg('results.your-selection'): ''}"
+                                    ></li>
+                                </ul>
+                                <div th:if="${questionStats.question.calculateMedian}"
+                                     class="response-options-labels">
+                                <span th:each="option,iterStat : ${questionStats.question.responseOptions}"
+                                      th:class="'response-option-label option-' + ${iterStat.index}"
+                                      th:if="${iterStat.first || iterStat.last}"
+                                      th:text="${option.getLabel(#locale)}"
+                                ></span>
+                                </div>
+                                <div class="response-options-bar">
+                                    <span th:if="${questionStats.question.calculateMedian}"
+                                          th:each="option,iterStat : ${questionStats.question.responseOptions}"
+                                          th:class="'response-option option-' + ${iterStat.index}"
+                                          th:classappend="${option.isLte(userSelectedOptionId) ? 'highlight': ''}">
+                                    </span>
+                                    <span th:unless="${questionStats.question.calculateMedian}"
+                                          th:each="optionStats,iterStat : ${subQuestionStats.responseOptionsStats}"
+                                          th:class="'response-option option-' + ${iterStat.index}"
+                                          th:style="'width:' + ${optionStats.percentageAsString()}"
+                                          th:classappend="${optionStats.isEqual( userSelectedOptionId) ? 'your-selection': ''} + ' ' + ${optionStats.percentage < 0.01 ? 'hidden': ''}">
+                                        <span th:if="${optionStats.isEqual(userSelectedOptionId)}"
+                                              class="your-selection__text"
+                                              th:text="#{results.your-selection}"></span>
+                                    </span>
+                                    <div class="median" th:if="${questionStats.question.calculateMedian}"
+                                         th:style="'left:' + ${subQuestionStats.medianAsPercentageString}"
+                                         th:data-median="${subQuestionStats.median}">
+                                        <span class="median__bar" th:title="${subQuestionStats.median}"></span>
+                                        <span class="median__label" th:text="#{results.your-experience}"
+                                              th:title="${subQuestionStats.median}"></span></div>
+                                </div>
+                                <div class="additional-option additional-option--prefer-not-to-say your-selection"
+                                     th:if="${subQuestionStats.userAnswer.preferNotToSay}"
+                                     th:text="#{survey.question.prefers-not-to-say}"></div>
+                            </th:block>
+                        </div>
+                    </th:block>
+
+                </th:block>
+            </div>
+        </th:block>
+    </div>
+</div>
+</body>
+</html>

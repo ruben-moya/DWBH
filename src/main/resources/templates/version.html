@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Application version</title>
+    <link/>
+    <meta name="description" content=""/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <h2>Application version</h2>
+    <hr>
+    <h4>Version: [[${buildVersion}]]</h4>
+</div>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script></script>
+</th:block>
+</body>
+</html>

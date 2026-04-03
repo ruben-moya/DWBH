@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title th:text="#{about.title}">About OECD and Cisco</title>
+    <link rel="stylesheet" th:href="@{/css/about.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description"
+          content="The OECD and Cisco are working together to understand the impact digital technology on well-being and everyday lives, helping shape a positive digital future."/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" th:text="#{breadcrumb.home}">Well-being Hub</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="#{about.title}">About OECD and Cisco</li>
+        </ol>
+    </nav>
+</div>
+<div class="about-background-wrapper">
+    <dotlottie-wc class="about-animation" autoplay th:src="@{/animations/about-page-animation.json}">
+    </dotlottie-wc>
+    <div class="content">
+        <h1 class="about-heading title-600" th:text="#{about.title}">About OECD and Cisco</h1>
+    </div>
+</div>
+<div class="content">
+    <div class="content-row content--right">
+        <div class="image">
+            <picture class="icn-digital-infrastructure">
+                <source width="200" height="200" th:srcset="@{/images/icon-digital-infrastructure.svg}"/>
+                <img th:src="@{/images/icon-digital-infrastructure.svg}" th:alt="#{indicator.digital-infrastructure}"
+                     width="200" height="200"/>
+            </picture>
+        </div>
+        <div class="text">
+            <h2 class="title-300" th:text="#{about.content-1.subheader}">A global discussion about digital
+                life</h2>
+            <p th:utext="#{about.content-1.p1}">The OECD Centre on Well-being, Inclusion, Sustainability and Equal
+                Opportunity (WISE) and Cisco have
+                built the Digital Well-Being Hub as an interactive space to collect and share how everyday people
+                experience digital life – and how technology affects our well-being. It’s about helping people across
+                the world make informed decisions about digital life and form a healthy relationship with
+                technology.</p>
+        </div>
+    </div>
+    <div class="content-row content-row--2 content--left">
+        <div class="image">
+            <picture th:if="${#locale.language == 'fr'}">
+                <source th:srcset="@{/images/oecd-logo-fr.png}" width="384" height="384"/>
+                <img th:src="@{/images/oecd-logo-fr.png}" th:alt="#{images.icon-oecd-logo}" width="384" height="384"/>
+            </picture>
+            <picture th:if="${#locale.language == 'en'}">
+                <source th:srcset="@{/images/oecd-logo-en.png}" width="384" height="384"/>
+                <img th:src="@{/images/oecd-logo-en.png}" th:alt="#{images.icon-oecd-logo}" width="384" height="384"/>
+            </picture>
+        </div>
+        <div class="text">
+            <h2 class="title-300" th:text="#{about.content-2.subheader}">OECD: The next step towards a positive
+                digital future</h2>
+            <p class="smaller-print" th:utext="#{about.content-2.p1}">
+                Working with over 100 countries, the OECD is a global policy forum that promotes policies to preserve
+                individual liberty and improve the economic and social well-being of people around the world.
+            </p>
+            <p th:utext="#{about.content-2.p2}">The OECD Centre on Well-being, Inclusion, Sustainability and Equal
+                Opportunity (WISE) and Cisco have
+                built the Digital Well-Being Hub as an interactive space to collect and share how everyday people
+                experience digital life – and how technology affects our well-being. It’s about helping people across
+                the world make informed decisions about digital life and form a healthy relationship with
+                technology.</p>
+        </div>
+
+    </div>
+    <div class="content-row content--right">
+        <div class="image">
+            <picture>
+                <source width="243" height="128" th:srcset="@{/images/icon-cisco-logo.svg}"/>
+                <img width="243" height="128" th:src="@{/images/icon-cisco-logo.svg}"
+                     th:alt="#{images.icon-cisco-logo}"/>
+            </picture>
+        </div>
+        <div class="text">
+            <h2 class="title-300" th:text="#{about.content-3.subheader}">Cisco: Driving digital inclusion in
+                communities globally</h2>
+            <p class="smaller-print" th:utext="#{about.content-3.p1}">
+                Cisco is the worldwide technology leader with the purpose to power an inclusive future for all, securely
+                connecting and protecting everything to make anything possible.
+            <p th:utext="#{about.content-3.p2}">Cisco brings decades of experience working with governments, industry,
+                and researchers to build
+                sustainable, secure, and inclusive communities. The OECD partnership is an extension of its Country
+                Digital Acceleration and Networking Academy programs, committed to connecting more people to the digital
+                economy, improving digital well-being, and powering safe, inclusive communities that are economically
+                and socially resilient.</p>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script th:src="@{/vendor/dotlottie-wc/dist/dotlottie-wc.js}" type="module"></script>
+</th:block>
+</body>
+</html>

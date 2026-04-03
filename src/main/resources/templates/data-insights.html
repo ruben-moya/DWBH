@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link}, ~{::meta}, false)}">
+    <title th:text="#{indicators-hub-details.title}">Indicators hub</title>
+    <link rel="stylesheet" th:href="@{/css/data-insights.css(v=${@environment.getProperty('build.version')})}"/>
+    <link rel="stylesheet" th:href="@{/vendor/kendo.default-main.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description"
+          content="The Digital Well-being Explorer is an interactive snapshot of existing data, trends, facts, and research about how people interact with technologies."/>
+</head>
+<body class="data-insights">
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" th:text="#{breadcrumb.home}">Well-being Hub</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="#{indicators-hub-details.title}">Indicators
+                hub
+            </li>
+        </ol>
+    </nav>
+</div>
+<div class="content">
+    <h1 class="data-insights__header title-300" th:text="#{indicators-hub-details.header}">Indicator hub</h1>
+</div>
+<div class="nav-container">
+    <div id="sticky-nav">
+        <nav class="dimensions-nav">
+            <a href="#dimension_WBD_02"><span
+                    th:text="#{indicator.knowledge-and-skills}">Knowledge and Skills</span></a>
+            <a href="#dimension_WBD_03"><span
+                    th:text="#{indicator.work-and-job-quality}">Work and job quality</span></a>
+            <a href="#dimension_WBD_04"><span th:text="#{indicator.work-life-balance}">Work-life balance</span></a>
+            <a href="#dimension_WBD_05"><span th:text="#{indicator.health}">Health</span></a>
+            <a href="#dimension_WBD_06"><span
+                    th:text="#{indicator.social-connections}">Social Connections</span></a>
+            <a href="#dimension_WBD_07"><span
+                    th:text="#{indicator.civic-engagement}">Civic engagement</span></a>
+            <a href="#dimension_WBD_08"><span
+                    th:text="#{indicator.environmental-quality}">Environmental quality</span></a>
+            <a href="#dimension_WBD_09"><span th:text="#{indicator.personal-safety}">Personal safety</span></a>
+            <a href="#dimension_WBD_01"><span
+                    th:text="#{indicator.digital-infrastructure}">Digital infrastructure</span></a>
+        </nav>
+    </div>
+</div>
+<div class="content">
+    <div class="row--country-selectors">
+        <div class="country-selector">
+            <input id="select-location" th:aria-label="#{indicators-hub.select-a-country}"/>
+        </div>
+        <span class="country-selectors__and" th:text="#{indicators-hub.and}"></span>
+        <div class="country-selector">
+            <input id="select-reference" th:aria-label="#{indicators-hub.select-reference-countries}"/>
+        </div>
+    </div>
+</div>
+<div class="sections">
+    <section data-dimension="knowledge-and-skills" id="dimension_WBD_02">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 class="dimension__header title-300" th:text="#{indicator.knowledge-and-skills}"></h1>
+                    <p th:text="#{index.indicators-popups.knowledge-and-skills.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation"
+                                  th:src="@{'/animations/icon-animation-knowledge-and-skills.json'}"
+                    >
+
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_02_1_details">
+                    <h2 class="indicator-details__header"
+                        th:text="#{indicators-hub-details.knowledge-and-skills.WBD_02_1.header}">Time spent on digital
+                        devices</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.knowledge-and-skills.WBD_02_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.knowledge-and-skills.WBD_02_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.knowledge-and-skills.WBD_02_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_02_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "STU_H_DIGITAL_5", "MEASURE": "TOTAL", "UNIT": "HRS"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.knowledge-and-skills.WBD_02_1.chart-1.series-1}"
+                            data-chart-series-2='{"IID": "WBD_02_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "STU_H_DIGITAL_6", "MEASURE": "TOTAL", "UNIT": "HRS"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.knowledge-and-skills.WBD_02_1.chart-1.series-2}"
+                            data-th-data-chart-source="#{indicators-hub-details.knowledge-and-skills.WBD_02_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.knowledge-and-skills.WBD_02_1.chart-1.notes}"
+                            data-chart-stack="Stack"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_02_2_details">
+                    <h2 th:text="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.header}">Digital reskilling</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_02_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "H3", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-2.subtitle}"
+                            data-chart-series-1='{"FIRM_SIZE": "EMP_10T49", "IID": "WBD_02_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "TYPE": "TOTAL", "SERIES": "H3", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-2.series-1}"
+                            data-chart-series-2='{"FIRM_SIZE": "EMP_50T249", "IID": "WBD_02_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "TYPE": "TOTAL", "SERIES": "H3", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-2.series-2}"
+                            data-chart-series-3='{"FIRM_SIZE": "EMP_GE250", "IID": "WBD_02_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "TYPE": "TOTAL", "SERIES": "H3", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.knowledge-and-skills.WBD_02_2.chart-2.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_02_3_details">
+                    <h2 th:text="#{indicators-hub-details.knowledge-and-skills.WBD_02_3.header}">Gender gap in ICT
+                        skills</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.knowledge-and-skills.WBD_02_3.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-type="bar"
+                            data-th-data-chart-title="#{indicators-hub-details.knowledge-and-skills.WBD_02_3.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.knowledge-and-skills.WBD_02_3.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_02_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_SKLHI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.knowledge-and-skills.WBD_02_3.chart-1.series-1}"
+                            data-th-data-chart-max-value="2"
+                            data-th-data-chart-min-value="0"
+                            data-th-data-chart-precision="2"
+                            data-th-data-chart-y-axis-crossing-value="1"
+                            data-th-data-chart-source="#{indicators-hub-details.knowledge-and-skills.WBD_02_3.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.knowledge-and-skills.WBD_02_3.chart-1.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <section data-dimension="work-and-job-quality" id="dimension_WBD_03">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 th:text="#{indicator.work-and-job-quality}"></h1>
+                    <p th:text="#{index.indicators-popups.work-and-job-quality.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation"
+                                  th:src="@{'/animations/icon-animation-work-and-job-quality.json'}"
+                    >
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_03_1_details">
+                    <h2 th:text="#{indicators-hub-details.work-and-job-quality.WBD_03_1.header}">Use of ICT</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.work-and-job-quality.WBD_03_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-and-job-quality.WBD_03_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-and-job-quality.WBD_03_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_03_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-source="#{indicators-hub-details.work-and-job-quality.WBD_03_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-and-job-quality.WBD_03_1.chart-1.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_03_2_details">
+                    <h2 th:text="#{indicators-hub-details.work-and-job-quality.WBD_03_2.header}">Collaboration</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.work-and-job-quality.WBD_03_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_03_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-2.subtitle}"
+                            data-chart-series-1='{"AGE": "MID", "IID": "WBD_03_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-2.series-1}"
+                            data-chart-series-2='{"AGE": "OLD", "IID": "WBD_03_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-2.series-2}"
+                            data-chart-series-3='{"AGE": "YOUNG", "IID": "WBD_03_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-2.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "HH_QNT1", "IID": "WBD_03_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "HH_QNT2", "IID": "WBD_03_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name='#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.series-2}'
+                            data-chart-series-3='{"INCOME": "HH_QNT3", "IID": "WBD_03_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "HH_QNT4", "IID": "WBD_03_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "HH_QNT5", "IID": "WBD_03_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-and-job-quality.WBD_03_2.chart-3.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_03_3_details">
+                    <h2 th:text="#{indicators-hub-details.work-and-job-quality.WBD_03_3.header}">Autonomy</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.work-and-job-quality.WBD_03_3.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-and-job-quality.WBD_03_3.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-and-job-quality.WBD_03_3.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_03_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_INDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-and-job-quality.WBD_03_3.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-and-job-quality.WBD_03_3.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-and-job-quality.WBD_03_3.chart-1.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+
+    </section>
+    <section data-dimension="work-life-balance" id="dimension_WBD_04">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 th:text="#{indicator.work-life-balance}">Work-life balance and leisure</h1>
+                    <p th:text="#{index.indicators-popups.work-life-balance.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation"
+                                  th:src="@{'/animations/icon-animation-work-life-balance.json'}"
+                    >
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_04_1_details">
+                    <h2 th:text="#{indicators-hub-details.work-life-balance.WBD_04_1.header}">Hybrid work</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.work-life-balance.WBD_04_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_04_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-source="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-2.subtitle}"
+                            data-chart-series-1='{"AGE": "MID", "IID": "WBD_04_1", "SEX": "TOTAL", "EDUC": "TERTIARY", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC", "AGE": "MID", "WBD": "WBD_04", "SEX": "TOTAL", "EDUC": "SECONDARY", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC", "AGE": "MID", "WBD": "WBD_04", "SEX": "TOTAL", "EDUC": "PRIMARY", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-2.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-2.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-3.subtitle}"
+                            data-chart-series-1='{"EDUC": "PRIMARY", "IID": "WBD_04_1", "SEX": "TOTAL", "AGE": "MID", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-3.series-1}"
+                            data-chart-series-2='{"EDUC": "SECONDARY", "IID": "WBD_04_1", "SEX": "TOTAL", "AGE": "MID", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-3.series-2}"
+                            data-chart-series-3='{"EDUC": "TERTIARY", "IID": "WBD_04_1", "SEX": "TOTAL", "AGE": "MID", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-3.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-life-balance.WBD_04_1.chart-3.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_04_2_details">
+                    <h2 th:text="#{indicators-hub-details.work-life-balance.WBD_04_2.header}">Working time</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.work-life-balance.WBD_04_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_04_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_IWHI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-2.subtitle}"
+                            data-chart-series-1='{"EDUC": "PRIMARY", "IID": "WBD_04_2", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_IWHI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-2.series-1}"
+                            data-chart-series-2='{"EDUC": "SECONDARY", "IID": "WBD_04_2", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_IWHI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name='#{indicators-hub-details.work-life-balance.WBD_04_2.chart-2.series-2}'
+                            data-chart-series-3='{"EDUC": "TERTIARY", "IID": "WBD_04_2", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_IWHI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-life-balance.WBD_04_2.chart-2.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_04_3_details">
+                    <h2 th:text="#{indicators-hub-details.work-life-balance.WBD_04_3.header}">Screen time</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.work-life-balance.WBD_04_3.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.work-life-balance.WBD_04_3.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.work-life-balance.WBD_04_3.chart-2.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_04_3", "SERIES": "IU_BIT", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "MEASURE": "MEAN", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.work-life-balance.WBD_04_3.chart-2.series-1}"
+                            data-chart-series-2='{"IID": "WBD_04_3", "SERIES": "IU_BSN", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "MEASURE": "MEAN", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.work-life-balance.WBD_04_3.chart-2.series-2}"
+                            data-chart-series-3='{"IID": "WBD_04_3", "SERIES": "IU_COM", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "MEASURE": "MEAN", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.work-life-balance.WBD_04_3.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.work-life-balance.WBD_04_3.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.work-life-balance.WBD_04_3.chart-2.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <section data-dimension="health" id="dimension_WBD_05">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 th:text="#{indicator.health}">Health</h1>
+                    <p th:text="#{index.indicators-popups.health.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation" th:src="@{'/animations/icon-animation-health.json'}"
+                    >
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_05_1_details">
+                    <h2 th:text="#{indicators-hub-details.health.WBD_05_1.header}">Virtual healthcare</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.health.WBD_05_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_05_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "NB_CAP"}'
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_1.chart-1.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_details-WBD_05-2">
+                    <h2 th:text="#{indicators-hub-details.health.WBD_05_2.header}">Health information</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.health.WBD_05_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_2.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_2.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_2.chart-1.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_2.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_2.chart-2.subtitle}"
+                            data-chart-series-1='{"EDUC": "PRIMARY", "IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.health.WBD_05_2.chart-2.series-1}"
+                            data-chart-series-2='{"EDUC": "SECONDARY", "IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.health.WBD_05_2.chart-2.series-2}"
+                            data-chart-series-3='{"EDUC": "TERTIARY", "IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.health.WBD_05_2.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_2.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_2.chart-2.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_2.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_2.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "IND_QNT1", "IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.health.WBD_05_2.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "IND_QNT2", "IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.health.WBD_05_2.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "IND_QNT3", "IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.health.WBD_05_2.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "IND_QNT4", "IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.health.WBD_05_2.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "IND_QNT5", "IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.health.WBD_05_2.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_2.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_2.chart-3.notes}"
+                    ></div>
+                </section>
+
+                <section class="indicator-details" id="indicator_WBD_05_3_details">
+                    <h2 th:text="#{indicators-hub-details.health.WBD_05_3.header}">Health apps</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.health.WBD_05_3.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_3.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_3.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.health.WBD_05_3.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_3.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_3.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_3.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_3.chart-2.subtitle}"
+                            data-chart-series-1='{"EDUC": "PRIMARY", "IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.health.WBD_05_3.chart-2.series-1}"
+                            data-chart-series-2='{"EDUC": "SECONDARY", "IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.health.WBD_05_3.chart-2.series-2}"
+                            data-chart-series-3='{"EDUC": "TERTIARY", "IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.health.WBD_05_3.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_3.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_3.chart-2.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_3.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_3.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "HH_QNT1", "IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.health.WBD_05_3.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "HH_QNT2", "IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.health.WBD_05_3.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "HH_QNT3", "IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.health.WBD_05_3.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "HH_QNT4", "IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.health.WBD_05_3.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "HH_QNT5", "IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.health.WBD_05_3.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_3.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_3.chart-3.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_05_4_details">
+                    <h2 th:text="#{indicators-hub-details.health.WBD_05_4.header}">Health internet of things (IoTs)</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.health.WBD_05_4.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_4.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_4.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.health.WBD_05_4.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_4.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_4.chart-1.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_4.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_4.chart-2.subtitle}"
+                            data-chart-series-1='{"EDUC": "PRIMARY", "IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.health.WBD_05_4.chart-2.series-1}"
+                            data-chart-series-2='{"EDUC": "SECONDARY", "IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.health.WBD_05_4.chart-2.series-2}"
+                            data-chart-series-3='{"EDUC": "TERTIARY", "IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.health.WBD_05_4.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_4.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_4.chart-2.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.health.WBD_05_4.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.health.WBD_05_4.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "HH_QNT1", "IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.health.WBD_05_4.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "HH_QNT2", "IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.health.WBD_05_4.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "HH_QNT3", "IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.health.WBD_05_4.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "HH_QNT4", "IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.health.WBD_05_4.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "HH_QNT5", "IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.health.WBD_05_4.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.health.WBD_05_4.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.health.WBD_05_4.chart-3.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <section data-dimension="social-connections" id="dimension_WBD_06">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 th:text="#{indicator.social-connections}">Social connections</h1>
+                    <p th:text="#{index.indicators-popups.social-connections.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation"
+                                  th:src="@{'/animations/icon-animation-social-connections.json'}"
+                    >
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_06_1_details">
+                    <h2 th:text="#{indicators-hub-details.social-connections.WBD_06_1.header}">Quantity of
+                        interactions</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.social-connections.WBD_06_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.social-connections.WBD_06_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.social-connections.WBD_06_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_06_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "RATIO_IND_QNT1_QNT5", "MEASURE": "TOTAL", "UNIT": "RATIO"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.social-connections.WBD_06_1.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.social-connections.WBD_06_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.social-connections.WBD_06_1.chart-1.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_06_2_details">
+                    <h2 th:text="#{indicators-hub-details.social-connections.WBD_06_2.header}">Social media
+                        risks</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.social-connections.WBD_06_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.social-connections.WBD_06_2.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.social-connections.WBD_06_2.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_06_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-source="#{indicators-hub-details.social-connections.WBD_06_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.social-connections.WBD_06_2.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.social-connections.WBD_06_2.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.social-connections.WBD_06_2.chart-2.subtitle}"
+                            data-chart-series-1='{"SEX": "FEMALE", "IID": "WBD_06_2", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.social-connections.WBD_06_2.chart-2.series-1}"
+                            data-chart-series-2='{"SEX": "MALE", "IID": "WBD_06_2", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.social-connections.WBD_06_2.chart-2.series-2}"
+                            data-th-data-chart-source="#{indicators-hub-details.social-connections.WBD_06_2.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.social-connections.WBD_06_2.chart-2.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <section data-dimension="civic-engagement" id="dimension_WBD_07">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 th:text="#{indicator.civic-engagement}">Trust and civic engagement</h1>
+                    <p th:text="#{index.indicators-popups.civic-engagement.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation"
+                                  th:src="@{'/animations/icon-animation-civic-engagement.json'}"
+                    >
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_07_1_details">
+                    <h2 th:text="#{indicators-hub-details.civic-engagement.WBD_07_1.header}">Public e-consultation</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.civic-engagement.WBD_07_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_07_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-2.subtitle}"
+                            data-chart-series-1='{"AGE": "MID", "IID": "WBD_07_1", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-2.series-1}"
+                            data-chart-series-2='{"AGE": "OLD", "IID": "WBD_07_1", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-2.series-2}"
+                            data-chart-series-3='{"AGE": "YOUNG", "IID": "WBD_07_1", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-2.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "IND_QNT1", "IID": "WBD_07_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "IND_QNT2", "IID": "WBD_07_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "IND_QNT3", "IID": "WBD_07_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "IND_QNT4", "IID": "WBD_07_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "IND_QNT5", "IID": "WBD_07_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_1.chart-3.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_07_2_details">
+                    <h2 th:text="#{indicators-hub-details.civic-engagement.WBD_07_2.header}">Exposure to
+                        misinformation</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.civic-engagement.WBD_07_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_07_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-1.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-2.subtitle}"
+                            data-chart-series-1='{"AGE": "MID", "IID": "WBD_07_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-2.series-1}"
+                            data-chart-series-2='{"AGE": "OLD", "IID": "WBD_07_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-2.series-2}"
+                            data-chart-series-3='{"AGE": "YOUNG", "IID": "WBD_07_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-2.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "HH_QNT1", "IID": "WBD_07_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "HH_QNT2", "IID": "WBD_07_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "HH_QNT3", "IID": "WBD_07_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "HH_QNT4", "IID": "WBD_07_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "HH_QNT5", "IID": "WBD_07_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_2.chart-3.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_07_3_details">
+                    <h2 th:text="#{indicators-hub-details.civic-engagement.WBD_07_3.header}">Open government
+                        readiness</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.civic-engagement.WBD_07_3.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_07_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-1.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-2.subtitle}"
+                            data-chart-series-1='{"AGE": "MID", "IID": "WBD_07_3", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-2.series-1}"
+                            data-chart-series-2='{"AGE": "OLD", "IID": "WBD_07_3", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-2.series-2}"
+                            data-chart-series-3='{"AGE": "YOUNG", "IID": "WBD_07_3", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-2.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "HH_QNT1", "IID": "WBD_07_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "HH_QNT2", "IID": "WBD_07_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "HH_QNT3", "IID": "WBD_07_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "HH_QNT4", "IID": "WBD_07_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "HH_QNT5", "IID": "WBD_07_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.civic-engagement.WBD_07_3.chart-3.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <section data-dimension="environmental-quality" id="dimension_WBD_08">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 th:text="#{indicator.environmental-quality}">Environmental quality</h1>
+                    <p th:text="#{index.indicators-popups.environmental-quality.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation"
+                                  th:src="@{'/animations/icon-animation-environmental-quality.json'}"
+                    >
+
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_08_1_details">
+                    <h2 th:text="#{indicators-hub-details.environmental-quality.WBD_08_1.header}">Emissions
+                        footprint</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.environmental-quality.WBD_08_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.environmental-quality.WBD_08_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.environmental-quality.WBD_08_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_08_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "ISIC4_58T63", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "RATIO_IND_OTHER", "MEASURE": "TOTAL", "UNIT": "RATIO"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.environmental-quality.WBD_08_1.chart-1.series-1}"
+                            data-chart-series-2='{"IID": "WBD_08_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "ISIC4_26_58T63", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "RATIO_IND_OTHER", "MEASURE": "TOTAL", "UNIT": "RATIO"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.environmental-quality.WBD_08_1.chart-1.series-2}"
+                            data-th-data-chart-source="#{indicators-hub-details.environmental-quality.WBD_08_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.environmental-quality.WBD_08_1.chart-1.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_08_2_details">
+                    <h2 th:text="#{indicators-hub-details.environmental-quality.WBD_08_2.header}">Resource
+                        efficiency</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.environmental-quality.WBD_08_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.environmental-quality.WBD_08_2.chart-1.title}"
+                            data-chart-subtitle="Kilograms per capita"
+                            data-chart-series-1='{"IID": "WBD_08_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "RCY", "SERIES": "EE6", "MEASURE": "TOTAL", "UNIT": "KG_CAP"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.environmental-quality.WBD_08_2.chart-1.series-1}"
+                            data-chart-series-2='{"IID": "WBD_08_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "COL", "SERIES": "EE6", "MEASURE": "TOTAL", "UNIT": "KG_CAP"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.environmental-quality.WBD_08_2.chart-1.series-2}"
+                            data-th-data-chart-source="#{indicators-hub-details.environmental-quality.WBD_08_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.environmental-quality.WBD_08_2.chart-1.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_08_3_details">
+                    <h2 th:text="#{indicators-hub-details.environmental-quality.WBD_08_3.header}">Green behaviour</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.environmental-quality.WBD_08_3.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_08_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-2.subtitle}"
+                            data-chart-series-1='{"AGE": "MID", "IID": "WBD_08_3", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-2.series-1}"
+                            data-chart-series-2='{"AGE": "OLD", "IID": "WBD_08_3", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-2.series-2}"
+                            data-chart-series-3='{"AGE": "YOUNG", "IID": "WBD_08_3", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-2.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "HH_QNT1", "IID": "WBD_08_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "HH_QNT2", "IID": "WBD_08_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "HH_QNT3", "IID": "WBD_08_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "HH_QNT4", "IID": "WBD_08_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "HH_QNT5", "IID": "WBD_08_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.environmental-quality.WBD_08_3.chart-3.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <section data-dimension="personal-safety" id="dimension_WBD_09">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 th:text="#{indicator.personal-safety}">Personal safety</h1>
+                    <p th:text="#{index.indicators-popups.personal-safety.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation"
+                                  th:src="@{'/animations/icon-animation-personal-safety.json'}"
+                    >
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_09_1_details">
+                    <h2 th:text="#{indicators-hub-details.personal-safety.WBD_09_1.header}">Personal data
+                        protection</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.personal-safety.WBD_09_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_09_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_1.chart-1.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_1.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_1.chart-2.subtitle}"
+                            data-chart-series-1='{"AGE": "MID", "IID": "WBD_09_1", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-2.series-1}"
+                            data-chart-series-2='{"AGE": "OLD", "IID": "WBD_09_1", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-2.series-2}"
+                            data-chart-series-3='{"AGE": "YOUNG", "IID": "WBD_09_1", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_1.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_1.chart-2.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "IND_QNT1", "IID": "WBD_09_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "IND_QNT2", "IID": "WBD_09_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "IND_QNT3", "IID": "WBD_09_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "IND_QNT4", "IID": "WBD_09_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "IND_QNT5", "IID": "WBD_09_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_1.chart-3.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_1.chart-4.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_1.chart-4.subtitle}"
+                            data-chart-series-1='{"SEX": "FEMALE", "IID": "WBD_09_1", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-4.series-1}"
+                            data-chart-series-2='{"SEX": "MALE", "IID": "WBD_09_1", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.personal-safety.WBD_09_1.chart-4.series-2}"
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_1.chart-4.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_1.chart-4.notes}"
+                    ></div>
+
+                </section>
+
+                <section class="indicator-details" id="indicator_WBD_09_2_details">
+                    <h2 th:text="#{indicators-hub-details.personal-safety.WBD_09_2.header}">Cyber-security
+                        readiness</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.personal-safety.WBD_09_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_2.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_2.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_09_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_2.chart-1.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_2.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_2.chart-2.subtitle}"
+                            data-chart-series-1='{"AGE": "MID", "IID": "WBD_09_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-2.series-1}"
+                            data-chart-series-2='{"AGE": "OLD", "IID": "WBD_09_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-2.series-2}"
+                            data-chart-series-3='{"AGE": "YOUNG", "IID": "WBD_09_2", "SEX": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_2.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_2.chart-2.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.subtitle}"
+                            data-chart-series-1='{"INCOME": "IND_QNT1", "IID": "WBD_09_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.series-1}"
+                            data-chart-series-2='{"INCOME": "IND_QNT2", "IID": "WBD_09_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.series-2}"
+                            data-chart-series-3='{"INCOME": "IND_QNT3", "IID": "WBD_09_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.series-3}"
+                            data-chart-series-4='{"INCOME": "IND_QNT4", "IID": "WBD_09_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.series-4}"
+                            data-chart-series-5='{"INCOME": "IND_QNT5", "IID": "WBD_09_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_2.chart-3.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_2.chart-4.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_2.chart-4.subtitle}"
+                            data-chart-series-1='{"SEX": "FEMALE", "IID": "WBD_09_2", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-4.series-1}"
+                            data-chart-series-2='{"SEX": "MALE", "IID": "WBD_09_2", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.personal-safety.WBD_09_2.chart-4.series-2}"
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_2.chart-4.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_2.chart-4.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_09_3_details">
+                    <h2 th:text="#{indicators-hub-details.personal-safety.WBD_09_3.header}">Sensitive data risks</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.personal-safety.WBD_09_3.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_3.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_3.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_09_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_NBPSC1", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.personal-safety.WBD_09_3.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_3.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_3.chart-1.notes}"
+                    ></div>
+
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.personal-safety.WBD_09_3.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.personal-safety.WBD_09_3.chart-2.subtitle}"
+                            data-chart-series-1='{"AREA": "IND_DEG_INT", "IID": "WBD_09_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_NBPSC1", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.personal-safety.WBD_09_3.chart-2.series-1}"
+                            data-chart-series-2='{"AREA": "IND_DEG_PRURAL", "IID": "WBD_09_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_NBPSC1", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.personal-safety.WBD_09_3.chart-2.series-2}"
+                            data-chart-series-3='{"AREA": "IND_DEG_PURBAN", "IID": "WBD_09_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_NBPSC1", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.personal-safety.WBD_09_3.chart-2.series-3}"
+                            data-th-data-chart-source="#{indicators-hub-details.personal-safety.WBD_09_3.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.personal-safety.WBD_09_3.chart-2.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <section data-dimension="ict-infrastructure" id="dimension_WBD_01">
+        <div class="content">
+            <div class="row">
+                <div class="row-left">
+                    <h1 th:text="#{indicator.digital-infrastructure}">Digital infrastructure</h1>
+                    <p th:text="#{index.indicators-popups.digital-infrastructure.description}"></p>
+                </div>
+                <div class="row-right">
+                    <dotlottie-wc class="indicator-animation"
+                                  th:src="@{'/animations/icon-animation-digital-infrastructure.json'}">
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </div>
+        <div class="full-width">
+            <div class="content">
+                <section class="indicator-details" id="indicator_WBD_01_1_details">
+                    <h2 th:text="#{indicators-hub-details.digital-infrastructure.WBD_01_1.header}">Access</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.digital-infrastructure.WBD_01_1.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.digital-infrastructure.WBD_01_1.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.digital-infrastructure.WBD_01_1.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_01_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-source="#{indicators-hub-details.digital-infrastructure.WBD_01_1.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.digital-infrastructure.WBD_01_1.chart-1.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_01_2_details">
+                    <h2 th:text="#{indicators-hub-details.digital-infrastructure.WBD_01_2.header}">Affordability</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.digital-infrastructure.WBD_01_2.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.digital-infrastructure.WBD_01_2.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.digital-infrastructure.WBD_01_2.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_01_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "i271mb", "MEASURE": "TOTAL", "UNIT": "GNI_CAP"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.digital-infrastructure.WBD_01_2.chart-1.series-1}"
+                            data-th-data-chart-source="#{indicators-hub-details.digital-infrastructure.WBD_01_2.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.digital-infrastructure.WBD_01_2.chart-1.notes}"
+                    ></div>
+                </section>
+                <section class="indicator-details" id="indicator_WBD_01_3_details">
+                    <h2 th:text="#{indicators-hub-details.digital-infrastructure.WBD_01_3.header}">Inequality</h2>
+                    <div class="indicator-details__info"
+                         th:utext="#{indicators-hub-details.digital-infrastructure.WBD_01_3.info}"></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-1.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-1.subtitle}"
+                            data-chart-series-1='{"IID": "WBD_01_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "RATIO_IND_QNT1_QNT5", "MEASURE": "TOTAL", "UNIT": "RATIO"}'
+                            data-th-data-chart-source="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-1.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-1.notes}"
+                    ></div>
+                    <div
+                            class="gc-chart"
+                            data-th-data-chart-title="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.title}"
+                            data-th-data-chart-subtitle="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.subtitle}"
+                            data-chart-series-1='{"INCOME": "IND_QNT1", "IID": "WBD_01_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-1-name="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.series-1}"
+                            data-chart-series-2='{"INCOME": "IND_QNT2", "IID": "WBD_01_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-2-name="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.series-2}"
+                            data-chart-series-3='{"INCOME": "IND_QNT3", "IID": "WBD_01_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-3-name="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.series-3}"
+                            data-chart-seriec-4='{"INCOME": "IND_QNT4", "IID": "WBD_01_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-4-name="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.series-4}"
+                            data-chart-series-5='{"INCOME": "IND_QNT5", "IID": "WBD_01_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            data-th-data-chart-series-5-name="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.series-5}"
+                            data-th-data-chart-source="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.source}"
+                            data-th-data-chart-notes="#{indicators-hub-details.digital-infrastructure.WBD_01_3.chart-2.notes}"
+                    ></div>
+                </section>
+            </div>
+        </div>
+    </section>
+</div>
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script th:inline="javascript">
+        window.translations = {
+            mean: /*[[#{indicators-hub.chart.mean}]]*/ "Mean",
+            median: /*[[#{indicators-hub.chart.median}]]*/ "Median",
+            percentile90: /*[[#{indicators-hub.chart.percentile90}]]*/ "Percentile 90",
+            selectACountry: /*[[#{indicators-hub.select-a-country}]]*/ "Please select a country",
+            selectReferenceCountries: /*[[#{indicators-hub.select-reference-countries}]]*/ "Please select reference countries",
+            errorLoadingData: /*[[#{error-loading-data}]]*/ "Error loading data, please reload the page.",
+            sourceLabel: /*[[#{indicators-hub-details.source}]]*/ "Source",
+            notesLabel: /*[[#{indicators-hub-details.notes}]]*/ "Notes",
+        };
+        window.locale = /*[[${#locale.language}]]*/ "en";
+    </script>
+    <script th:src="@{/vendor/jquery-3.7.1.min.js}"></script>
+    <script th:src="@{/vendor/kendo.custom.data-insights.min.js}"></script>
+    <script th:src="@{/vendor/dotlottie-wc/dist/dotlottie-wc.js}" type="module"></script>
+    <script type="module" th:src="@{/js/indicators-hub/data-insights.js(v=${@environment.getProperty('build.version')})}"></script>
+</th:block>
+</body>
+</html>

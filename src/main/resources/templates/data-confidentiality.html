@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Data confidentiality</title>
+    <link rel="stylesheet" th:href="@{/css/data-confidentiality.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description" content=""/>
+</head>
+<body class="page-data-confidentiality">
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" th:text="#{breadcrumb.home}">Well-being Hub</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="#{data-confidentiality.title}">Data
+                confidentiality
+            </li>
+        </ol>
+    </nav>
+</div>
+<div class="content">
+    <h1 class="title-300" th:text="#{data-confidentiality.title}">Data confidentiality</h1>
+    <div th:utext="#{data-confidentiality.content}">
+    </div>
+</div>
+<div class="icons-row">
+    <dotlottie-wc class="icons-row-animation" th:src="@{/animations/animated-icons-row.json}">
+    </dotlottie-wc>
+</div>
+
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script th:src="@{/vendor/dotlottie-wc/dist/dotlottie-wc.js}" type="module"></script>
+    <script type="module"
+            th:src="@{/js/data-confidentiality.js(v=${@environment.getProperty('build.version')})}"></script>
+</th:block>
+</body>
+</html>

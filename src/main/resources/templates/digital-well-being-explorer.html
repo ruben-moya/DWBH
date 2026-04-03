@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title th:text="#{indicators-hub.title}">Digital Well-being Explorer</title>
+    <link rel="stylesheet" th:href="@{/css/info-details-popup.css(v=${@environment.getProperty('build.version')})}">
+    <link rel="stylesheet" th:href="@{/css/digital-impact.css(v=${@environment.getProperty('build.version')})}"/>
+    <link rel="stylesheet" th:href="@{/vendor/kendo.default-main.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description"
+          content="The Digital Well-being Explorer is an interactive snapshot of existing data, trends, facts, and research about how people interact with technologies."/>
+</head>
+<body class="digital-impact">
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" th:text="#{breadcrumb.home}">Well-being Hub</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="#{indicators-hub.title}">Digital Well-being
+                Explorer
+            </li>
+        </ol>
+    </nav>
+</div>
+<div class="content">
+    <h1 class="title-300" th:text="#{indicators-hub.header}"></h1>
+    <th:block th:utext="#{indicators-hub.intro}"></th:block>
+    <div class="row">
+        <div class="row-left">
+
+        </div>
+        <div class="row-right">
+            <div class="country-selector" >
+                <input id="select-location" th:aria-label="#{indicators-hub.select-a-country}"/>
+            </div>
+            <span class="select-location-and" th:text="#{indicators-hub.and}"></span>
+            <div class="country-selector" >
+                <input id="select-reference" th:aria-label="#{indicators-hub.select-reference-countries}"/>
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="row-left">
+
+        </div>
+        <div class="row-right">
+            <div class="no-data-hint"><span class="no-data-hint__icon"><svg width="15" height="14" viewBox="0 0 15 14"
+                                                                            fill="none"
+                                                                            xmlns="http://www.w3.org/2000/svg">
+<path d="M6.47235 1.21424C6.85378 0.553585 7.80735 0.553586 8.18879 1.21424L14.1963 11.6196C14.5778 12.2803 14.101 13.1061 13.3381 13.1061H1.32303C0.560169 13.1061 0.0833812 12.2803 0.464812 11.6196L6.47235 1.21424Z"
+      fill="#FFCE03"/>
+<path d="M7.65846 9.03366H7.01388L6.73117 3.23242H7.94117L7.65846 9.03366ZM6.62939 10.696C6.62939 10.4171 6.69725 10.221 6.83295 10.108C6.96865 9.99488 7.13451 9.93833 7.33052 9.93833C7.51899 9.93833 7.68108 9.99488 7.81678 10.108C7.96002 10.221 8.03164 10.4171 8.03164 10.696C8.03164 10.9674 7.96002 11.1634 7.81678 11.284C7.68108 11.4047 7.51899 11.465 7.33052 11.465C7.13451 11.465 6.96865 11.4047 6.83295 11.284C6.69725 11.1634 6.62939 10.9674 6.62939 10.696Z"
+      fill="black"/>
+</svg></span><span class="no-data-hint__text"
+                   th:utext="#{indicators-hub.no-data-info}"></span>
+            </div>
+        </div>
+    </div>
+    <div id="at-a-glance" class="at-a-glance">
+        <div class="at-a-glance__item item-knowledge-and-skills">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-knowledge-and-skills.svg}"
+                                                      th:alt="#{indicator.knowledge-and-skills}" width="64" height="64"></span>
+                        <h2 th:text="#{indicator.knowledge-and-skills}">Knowledge and skills</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.knowledge-and-skills.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content"
+                                 th:utext="#{indicators-hub.knowledge-and-skills.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="knowledge-and-skills">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="knowledge-and-skills">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="knowledge-and-skills"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-knowledge-and-skills.svg}"
+                                                      th:alt="#{indicator.knowledge-and-skills}" width="64" height="64"></span>
+                        <h2 th:text="#{indicator.knowledge-and-skills}">Knowledge and skills</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_02_1"
+                                    dimension-id="knowledge-and-skills"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.knowledge-and-skills.indicator-1.title}"
+                                    data-query='{"IID": "WBD_02_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "STU_H_DIGITAL_5", "MEASURE": "TOTAL", "UNIT": "HRS"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_02_2"
+                                    dimension-id="knowledge-and-skills"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.knowledge-and-skills.indicator-2.title}"
+                                    data-query='{"IID": "WBD_02_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "H3", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_02_3"
+                                    dimension-id="knowledge-and-skills"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.knowledge-and-skills.indicator-3.title}"
+                                    data-query='{"IID": "WBD_02_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_SKLHI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="knowledge-and-skills">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_02}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="at-a-glance__item item-work-and-job-quality">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-work-and-job-quality.svg}"
+                                                      th:alt="#{indicator.work-and-job-quality}" width="64" height="64"></span>
+                        <h2 th:text="#{indicator.work-and-job-quality}">Work and Job Quality</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.work-and-job-quality.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content"
+                                 th:utext="#{indicators-hub.work-and-job-quality.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="work-and-job-quality">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="work-and-job-quality">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="work-and-job-quality"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-work-and-job-quality.svg}"
+                                                      th:alt="#{indicator.work-and-job-quality}" width="64" height="64"></span>
+                        <h2 th:text="#{indicator.work-and-job-quality}">Work and Job Quality</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_03_1"
+                                    dimension-id="work-and-job-quality"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.work-and-job-quality.indicator-1.title}"
+                                    data-query='{"IID": "WBD_03_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_03_2"
+                                    dimension-id="work-and-job-quality"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.work-and-job-quality.indicator-2.title}"
+                                    data-query='{"IID": "WBD_03_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_ECI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_03_3"
+                                    dimension-id="work-and-job-quality"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.work-and-job-quality.indicator-3.title}"
+                                    data-query='{"IID": "WBD_03_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_INDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="work-and-job-quality">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_03}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="at-a-glance__item item-work-life-balance">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                <span class="title-icon"><img th:src="@{/images/icon-work-life-balance.svg}"
+                                              th:alt="#{indicator.work-life-balance}" width="64" height="64"></span>
+                        <h2 th:text="#{indicator.work-life-balance}">Work life balance</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.work-life-balance.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content" th:utext="#{indicators-hub.work-life-balance.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="work-life-balance">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="work-life-balance">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="work-life-balance"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-work-life-balance.svg}"
+                                                      th:alt="#{indicator.work-life-balance}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.work-life-balance}">Work life balance</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_04_1"
+                                    dimension-id="work-life-balance"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.work-life-balance.indicator-1.title}"
+                                    data-query='{"IID": "WBD_04_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_04_2"
+                                    dimension-id="work-life-balance"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.work-life-balance.indicator-2.title}"
+                                    data-query='{"IID": "WBD_04_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_MDW_IWHI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_04_2"
+                                    dimension-id="work-life-balance"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.work-life-balance.indicator-3.title}"
+                                    data-query='{"IID": "WBD_04_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "IU_BSN", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="work-life-balance">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_04}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="at-a-glance__item item-health">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-health.svg}" th:alt="#{indicator.health}"
+                                                      width="64" height="64"></span>
+                        <h2 th:text="#{indicator.health}">Health</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.health.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content" th:utext="#{indicators-hub.health.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="health">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="health">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="health"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-health.svg}" th:alt="#{indicator.health}"
+                                                      width="64" height="64"></span>
+                        <h2 th:text="#{indicator.health}">Health</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_05_1"
+                                    dimension-id="health"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.health.indicator-1.title}"
+                                    data-query='{"IID": "WBD_05_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "NB_CAP"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_05_2"
+                                    dimension-id="health"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.health.indicator-2.title}"
+                                    data-query='{"IID": "WBD_05_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_05_3"
+                                    dimension-id="health"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.health.indicator-3.title}"
+                                    data-query='{"IID": "WBD_05_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_BHLFTS", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_05_4"
+                                    dimension-id="health"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.health.indicator-4.title}"
+                                    data-query='{"IID": "WBD_05_4", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IOT_DHE", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="health">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_05}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="at-a-glance__item item-social-connections">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-social-connections.svg}"
+                                                      th:alt="#{indicator.social-connections}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.social-connections}">Social connections</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.social-connections.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content" th:utext="#{indicators-hub.social-connections.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="social-connections">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="social-connections">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="social-connections"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-social-connections.svg}"
+                                                      th:alt="#{indicator.social-connections}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.social-connections}">Social connections</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_06_1"
+                                    dimension-id="social-connections"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.social-connections.indicator-1.title}"
+                                    data-query='{"IID": "WBD_06_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "RATIO_IND_QNT1_QNT5", "MEASURE": "TOTAL", "UNIT": "RATIO"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_06_2"
+                                    dimension-id="social-connections"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.social-connections.indicator-2.title}"
+                                    data-query='{"IID": "WBD_06_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="social-connections">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_06}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="at-a-glance__item item-civic-engagement">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-civic-engagement.svg}"
+                                                      th:alt="#{indicator.civic-engagement}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.civic-engagement}">Civic engagement and trust</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.civic-engagement.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content" th:utext="#{indicators-hub.civic-engagement.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="civic-engagement">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="civic-engagement">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="civic-engagement"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-civic-engagement.svg}"
+                                                      th:alt="#{indicator.civic-engagement}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.civic-engagement}">Civic engagement and trust</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_07_1"
+                                    dimension-id="civic-engagement"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.civic-engagement.indicator-1.title}"
+                                    data-query='{"IID": "WBD_07_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_07_2"
+                                    dimension-id="civic-engagement"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.civic-engagement.indicator-2.title}"
+                                    data-query='{"IID": "WBD_07_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_UDI", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_07_3"
+                                    dimension-id="civic-engagement"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.civic-engagement.indicator-3.title}"
+                                    data-query='{"IID": "WBD_07_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_IIGOVDU", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="civic-engagement">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_07}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="at-a-glance__item item-environmental-quality">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-environmental-quality.svg}"
+                                                      th:alt="#{indicator.environmental-quality}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.environmental-quality}">Environmental quality</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.environmental-quality.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content"
+                                 th:utext="#{indicators-hub.environmental-quality.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="environmental-quality">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="environmental-quality">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="environmental-quality"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-environmental-quality.svg}"
+                                                      th:alt="#{indicator.environmental-quality}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.environmental-quality}">Environmental quality</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_08_1"
+                                    dimension-id="environmental-quality"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.environmental-quality.indicator-1.title}"
+                                    data-query='{"IID": "WBD_08_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "ISIC4_26_58T63", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "RATIO_IND_OTHER", "MEASURE": "TOTAL", "UNIT": "RATIO"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_08_2"
+                                    dimension-id="environmental-quality"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.environmental-quality.indicator-2.title}"
+                                    data-query='{"IID": "WBD_08_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "RCY", "SERIES": "EE6", "MEASURE": "TOTAL", "UNIT": "KG_CAP"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_08_3"
+                                    dimension-id="environmental-quality"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.environmental-quality.indicator-3.title}"
+                                    data-query='{"IID": "WBD_08_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_ECO_PECO", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="environmental-quality">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_08}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="at-a-glance__item item-personal-safety">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-personal-safety.svg}"
+                                                      th:alt="#{indicator.personal-safety}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.personal-safety}">Personal safety</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.personal-safety.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content" th:utext="#{indicators-hub.personal-safety.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="personal-safety">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="personal-safety">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="personal-safety"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-personal-safety.svg}"
+                                                      th:alt="#{indicator.personal-safety}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.personal-safety}">Personal safety</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_09_1"
+                                    dimension-id="personal-safety"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.personal-safety.indicator-1.title}"
+                                    data-query='{"IID": "WBD_09_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_09_2"
+                                    dimension-id="personal-safety"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.personal-safety.indicator-2.title}"
+                                    data-query='{"IID": "WBD_09_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_09_2"
+                                    dimension-id="personal-safety"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.personal-safety.indicator-3.title}"
+                                    data-query='{"IID": "WBD_09_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "I_NBPSC1", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="personal-safety">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_09}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="at-a-glance__item item-digital-infrastructure">
+            <div class="flip-card">
+                <div class="side front-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-digital-infrastructure.svg}"
+                                                      th:alt="#{indicator.digital-infrastructure}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.digital-infrastructure}">Digital infrastructure</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="item-upside">
+                            <h3 th:text="#{indicators-hub.the-upside}">The upside</h3>
+                            <div class="item-upside-content" th:utext="#{indicators-hub.digital-infrastructure.upside}">
+
+                            </div>
+                        </div>
+                        <div class="item-downside">
+                            <h3 th:text="#{indicators-hub.the-downside}">The downside</h3>
+                            <div class="item-downside-content"
+                                 th:utext="#{indicators-hub.digital-infrastructure.downside}">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-info" data-dimension="digital-infrastructure">
+                            <img th:src="@{/images/icon-info.svg}" th:alt="#{images.icon-info}" width="24" height="24">
+                        </button>
+                        <button class="footer-book" data-dimension-book-card="digital-infrastructure">
+                            <img th:src="@{/images/icon-book.svg}" th:alt="#{images.icon-book}" width="24" height="24">
+                        </button>
+                        <button class="footer-details" data-dimension-flip-card="digital-infrastructure"
+                                th:text="#{indicators-hub.open-details}">
+                        </button>
+                    </div>
+                </div>
+                <div class="side back-side">
+                    <div class="item__title">
+                        <span class="title-icon"><img th:src="@{/images/icon-digital-infrastructure.svg}"
+                                                      th:alt="#{indicator.digital-infrastructure}" width="64"
+                                                      height="64"></span>
+                        <h2 th:text="#{indicator.digital-infrastructure}">Digital infrastructure</h2>
+                    </div>
+                    <div class="item__content">
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_01_1"
+                                    dimension-id="digital-infrastructure"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.digital-infrastructure.indicator-1.title}"
+                                    data-query='{"IID": "WBD_01_1", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "TOTAL", "MEASURE": "TOTAL", "UNIT": "PC"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_01_2"
+                                    dimension-id="digital-infrastructure"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.digital-infrastructure.indicator-2.title}"
+                                    data-query='{"IID": "WBD_01_2", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "i271mb", "MEASURE": "TOTAL", "UNIT": "GNI_CAP"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                        <div class="indicator-wrapper">
+                            <gc-indicator-visualization
+                                    id="indicator_WBD_01_3"
+                                    dimension-id="digital-infrastructure"
+                                    stylesheet-url="/js/indicators-hub/components/indicator-visualization-element.css"
+                                    data-th-indicator="#{indicators-hub.digital-infrastructure.indicator-3.title}"
+                                    data-query='{"IID": "WBD_01_3", "SEX": "TOTAL", "AGE": "TOTAL", "EDUC": "TOTAL", "P_EDUC": "TOTAL", "EMP": "TOTAL", "INCOME": "TOTAL", "AREA": "TOTAL", "INDUSTRY": "TOTAL", "FIRM_SIZE": "TOTAL", "TYPE": "TOTAL", "SERIES": "RATIO_IND_QNT1_QNT5", "MEASURE": "TOTAL", "UNIT": "RATIO"}'
+                            ></gc-indicator-visualization>
+                        </div>
+                    </div>
+                    <div class="item__footer">
+                        <button class="footer-toggle-flip" data-dimension-flip-card="digital-infrastructure">
+                            <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24">
+                        </button>
+                        <a class="footer-data-insights" th:href="@{/data-insights#dimension_WBD_01}">
+                            <span th:text="#{indicators-hub.more-insights}"></span><img
+                                th:alt="#{images.icon-arrow-right}"
+                                th:src="@{/images/icon-arrow-right-blue.svg}" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content">
+    <div class="info-details-modal-layer modal-layer">
+
+    </div>
+    <div class="modal-container">
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('digital-infrastructure', #{indicator.digital-infrastructure}, ~{::#details_digital-infrastructure})}">
+            <div id="details_digital-infrastructure">
+                <p th:text="#{index.indicators-popups.digital-infrastructure.description}">We don't often see it, but
+                    digital infrastructure is everywhere, connecting us to our digital life. It
+                    includes the networks, cybersecurity, systems, programmes, and data we need to access the Internet
+                    and
+                    use our connected devices. It's how we work, access support services and interact with our families,
+                    friends, colleagues, and wider society.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.digital-infrastructure.subheader}">Find out about the effects
+                    of digital infrastructure on our lives:</h2>
+                <ul th:utext="#{index.indicators-popups.digital-infrastructure.list}">
+                    <li>Access: Share of population with access to at least a 4G mobile broadband network</li>
+                    <li>Affordability: Cost of data-only mobile broadband</li>
+                    <li>Inequality: Ratio of internet usage of the top 20% income quintile relative to the bottom 20%
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('work-and-job-quality', #{indicator.work-and-job-quality}, ~{::#details_work-and-job-quality})}">
+            <div id="details_work-and-job-quality">
+                <p th:text="#{index.indicators-popups.work-and-job-quality.description}">For many of us, work is
+                    different
+                    in the digital economy. Fewer physically demanding jobs and more
+                    desk-workers is changing employee relationships, the demands on working conditions, and the
+                    resources
+                    they need to meet them.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.work-and-job-quality.subheader}">Here's how we measured the
+                    effect
+                    digital technology can have on your work and job:</h2>
+                <ul th:utext="#{index.indicators-popups.work-and-job-quality.list}">
+                    <li>Digital technology at work: Share of employed individuals regularly using a computer in their
+                        work
+                    </li>
+                    <li>Digital collaboration: Share of individuals reporting an increase in the ease of collaboration
+                        due
+                        to use of computers, laptops, smartphones, etc.
+                    </li>
+                    <li>Digital autonomy: Share of individuals reporting an increase in independence in organising the
+                        tasks
+                        due to use of computers, laptops, smartphones, etc.
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('health', #{indicator.health}, ~{::#details_health})}">
+            <div id="details_health">
+                <p th:text="#{index.indicators-popups.health.description}">How technology shows up in our life, how
+                    we're
+                    exposed to it, how we use it and what we use it for can
+                    impact our physical and mental health. Our health care systems are digitising medical records,
+                    expanding
+                    virtual healthcare access, and innovating treatment and consultation options with sensors, wearable
+                    technology, and other types of devices.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.health.subheader}">Here's how we measured the effect digital
+                    technology can have on your health:</h2>
+
+                <ul th:utext="#{index.indicators-popups.health.list}">
+                    <li>Virtual healthcare: Individuals using telemedicine or teleconsultations</li>
+                    <li>Virtual health information: Share of individuals using the internet to seek health-related
+                        information
+                    </li>
+                    <li>Health-related apps: Share of individuals who have purchased health or fitness apps in the past
+                        3
+                        months
+                    </li>
+                    <li>Health-related digital devices: Share of individuals who have used internet-connected devices to
+                        monitor health or medical care
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('knowledge-and-skills', #{indicator.knowledge-and-skills}, ~{::#details_knowledge-and-skills})}">
+            <div id="details_knowledge-and-skills">
+                <p th:text="#{index.indicators-popups.knowledge-and-skills.description}">The effect of new technologies
+                    may
+                    not be directly visible in terms of lost employment but through
+                    changes in the tasks workers perform and changes in job quality. New technologies can reduce tedious
+                    or
+                    dangerous tasks, but may also leave workers with a higher-paced work environment and improve the
+                    workers' enjoyment at work by allowing them to focus on more complex and interesting tasks. While
+                    the
+                    generative AI, for example, has a potential to support managers' tasks, it may affect the job
+                    quality of
+                    their subordinates with serious ethical challenges and implications for the workplace inclusiveness.
+                    There are many real-world examples of AI-hiring tools that embed human biases against women, people
+                    with
+                    disabilities, and ethnic or racial minorities.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.knowledge-and-skills.subheader}">Here's how we measured the
+                    effect
+                    digital technology can have on our knowledge and skills:</h2>
+                <ul th:utext="#{index.indicators-popups.knowledge-and-skills.list}">
+                    <li>Digital time: Hours spent on digital resources</li>
+                    <li>Digital reskilling: Share of businesses that provided training to develop ICT-related skills in
+                        the
+                        past year
+                    </li>
+                    <li>Digital skills gender gap: Ratio of women having the ICT-related skills needed to cope with more
+                        demanding duties at work relative to men
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('environmental-quality', #{indicator.environmental-quality}, ~{::#details_environmental-quality})}">
+            <div id="details_environmental-quality">
+                <p th:text="#{index.indicators-popups.environmental-quality.description}">Digital life has a growing
+                    impact
+                    on our environment. Direct effects can come from the valuable resources
+                    we use to produce and consume digital products or mine cryptocurrencies. While indirect effects can
+                    come
+                    from how digital technology makes life more resource and energy efficient, and more so every day.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.environmental-quality.subheader}">Here's how we measured the
+                    effect
+                    digital technology can have on the quality of our environment:</h2>
+                <ul th:utext="#{index.indicators-popups.environmental-quality.list}">
+                    <li>Emissions footprint: Carbon dioxide emissions of the information industry relative to other
+                        business
+                        and services industries
+                    </li>
+                    <li>Resource efficiency: Total economy E-waste collection and recycling</li>
+                    <li>Green behaviour: Share of individuals who purchased a digital device due to eco-design</li>
+                </ul>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('personal-safety', #{indicator.personal-safety}, ~{::#details_personal-safety})}">
+            <div id="details_personal-safety">
+                <p th:text="#{index.indicators-popups.personal-safety.description}">It's natural to want to feel safe in
+                    all
+                    aspects of our lives. Crime, conflict, harassment, and other
+                    challenges to our well-being can harm us in digital life, just as they do in the real world. We need
+                    to
+                    know how to protect ourselves and have the right regulations and security technologies working
+                    together
+                    to protect our personal data.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.personal-safety.subheader}">Here's how we measured the effect
+                    digital
+                    technology can have on your personal safety:</h2>
+                <ul th:utext="#{index.indicators-popups.personal-safety.list}">
+                    <li>Personal data protection: Share of individuals who have experienced abuse of personal
+                        information or
+                        privacy violations online
+                    </li>
+                    <li>Cyber-security readiness: Share of individuals who have caught a virus or other computer
+                        infections
+                    </li>
+                    <li>Sensitive data risks: Share of individuals not buying online due to payment security concerns
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('work-life-balance', #{indicator.work-life-balance}, ~{::#details_work-life-balance})}">
+            <div id="details_work-life-balance">
+                <p th:text="#{index.indicators-popups.work-life-balance.description}">Our ability to connect anywhere,
+                    at
+                    any
+                    moment, has changed how we experience time, blurring the lines
+                    between our personal lives, work or in the classroom. It can place strains on how we balance work
+                    and
+                    home, our studies and our family, and other parts we value in life.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.work-life-balance.subheader}">Here's how we measured the effect
+                    digital
+                    technology can have on your work-life balance:</h2>
+                <ul th:utext="#{index.indicators-popups.work-life-balance.list}">
+                    <li>Hybrid work: Share of individuals who sometimes or usually telework
+                    <li>Irregular working hours induced by digital technologies: Share of individuals reporting an
+                        increase
+                        in irregular working hours due to use of computers, laptops, smartphones, etc.
+                    <li>Online screen time: Share of children using the internet
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('social-connections', #{indicator.social-connections}, ~{::#details_social-connections})}">
+            <div id="details_social-connections">
+                <p th:text="#{index.indicators-popups.social-connections.description}">Television and the telephone
+                    changed
+                    the way we connect with each other. And it's the same for new and
+                    emerging digital technologies with many people continuing to debate the quality and quantity of our
+                    social connections in the digital world.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.social-connections.subheader}">Here's how we measured the effect
+                    digital technology can have on your social connections:</h2>
+                <ul th:utext="#{index.indicators-popups.social-connections.list}">
+                    <li>Social media inequality: Ratio of social media usage of the top 20% income quintile relative to
+                        the
+                        bottom 20%
+                    <li>Social media risks: Children experiencing cyberbullying
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('civic-engagement', #{indicator.civic-engagement}, ~{::#details_civic-engagement})}">
+            <div id="details_civic-engagement">
+                <p th:text="#{index.indicators-popups.civic-engagement.description}">Digital technologies create new
+                    ways
+                    for people to protest, advocate, receive and share information, and
+                    access public services. The internet has brought public and private entities closer to the citizens
+                    and
+                    clients they serve. But people need the skills and tools to know what and who they can trust.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.civic-engagement.subheader}">Here's how we measured the effect
+                    digital technology can have on our engagement as citizens:</h2>
+                <ul th:utext="#{index.indicators-popups.civic-engagement.list}">
+                    <li>Online public consultation: Share of individuals using the Internet for visiting or interacting
+                        with
+                        public authorities' websites
+                    <li>Exposure to misinformation: Share of individuals who have seen untrue or doubtful information or
+                        content on the internet news sites or social media
+                    <li>Online government readiness: Share of individuals who had difficulties when using a website or
+                        app
+                        of public authorities
+                </ul>
+
+            </div>
+        </div>
+        <!--
+        --
+        -- Book cards
+        --
+        -->
+        <div th:replace="~{fragments/indicator-info-details :: book-card('digital-infrastructure', ~{::#details_digital-infrastructure-book-card})}">
+            <div id="details_digital-infrastructure-book-card">
+                <p class="main" th:text="#{indicators-hub.digital-infrastructure.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.digital-infrastructure.book-card.references}">
+                </dl>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: book-card('work-and-job-quality', ~{::#details_work-and-job-quality-book-card})}">
+            <div id="details_work-and-job-quality-book-card">
+                <p class="main" th:text="#{indicators-hub.work-and-job-quality.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.work-and-job-quality.book-card.references}">
+                </dl>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: book-card('health', ~{::#details_health-book-card})}">
+            <div id="details_health-book-card">
+                <p class="main" th:text="#{indicators-hub.health.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.health.book-card.references}">
+                </dl>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: book-card('knowledge-and-skills', ~{::#details_knowledge-and-skills-book-card})}">
+            <div id="details_knowledge-and-skills-book-card">
+                <p class="main" th:text="#{indicators-hub.knowledge-and-skills.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.knowledge-and-skills.book-card.references}">
+                </dl>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: book-card('environmental-quality', ~{::#details_environmental-quality-book-card})}">
+            <div id="details_environmental-quality-book-card">
+                <p class="main" th:text="#{indicators-hub.environmental-quality.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.environmental-quality.book-card.references}">
+                </dl>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: book-card('personal-safety', ~{::#details_personal-safety-book-card})}">
+            <div id="details_personal-safety-book-card">
+                <p class="main" th:text="#{indicators-hub.personal-safety.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.personal-safety.book-card.references}">
+                </dl>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: book-card('work-life-balance', ~{::#details_work-life-balance-book-card})}">
+            <div id="details_work-life-balance-book-card">
+                <p class="main" th:text="#{indicators-hub.work-life-balance.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.work-life-balance.book-card.references}">
+                </dl>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: book-card('social-connections', ~{::#details_social-connections-book-card})}">
+            <div id="details_social-connections-book-card">
+                <p class="main" th:text="#{indicators-hub.social-connections.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.social-connections.book-card.references}">
+                </dl>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: book-card('civic-engagement', ~{::#details_civic-engagement-book-card})}">
+            <div id="details_civic-engagement-book-card">
+                <p class="main" th:text="#{indicators-hub.civic-engagement.book-card.text}">
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{indicators-hub.book-card.references-header}">Find out more</h2>
+                <dl th:utext="#{indicators-hub.civic-engagement.book-card.references}">
+                </dl>
+
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script th:inline="javascript">
+        window.translations = {
+            mean: /*[[#{indicators-hub.chart.mean}]]*/ "Mean",
+            median: /*[[#{indicators-hub.chart.median}]]*/ "Median",
+            min: /*[[#{indicators-hub.chart.min}]]*/ "Min",
+            max: /*[[#{indicators-hub.chart.max}]]*/ "Max",
+            percentile90: /*[[#{indicators-hub.chart.percentile90}]]*/ "Percentile 90",
+            selectACountry: /*[[#{indicators-hub.select-a-country}]]*/ "Please select a country",
+            selectReferenceCountries: /*[[#{indicators-hub.select-reference-countries}]]*/ "Please select reference countries",
+            errorLoadingData: /*[[#{error-loading-data}]]*/ "Error loading data, please reload the page.",
+        };
+        window.locale = /*[[${#locale.language}]]*/ "en";
+    </script>
+    <script th:src="@{/vendor/jquery-3.7.1.min.js}"></script>
+    <script th:src="@{/vendor/kendo.custom.digital-well-being-explorer.min.js}"></script>
+    <script th:src="@{/vendor/dotlottie-wc/dist/dotlottie-wc.js}" th:type="module"></script>
+    <script type="module" th:src="@{/js/indicators-hub/digital-impact.js(v=${@environment.getProperty('build.version')})}"></script>
+</th:block>
+</body>
+</html>

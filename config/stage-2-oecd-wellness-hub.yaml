@@ -1,0 +1,97 @@
+﻿---
+# Source: templates/dev.yaml
+
+# codectl version : 1.5.6
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: 'oecd-wellness-hub-stage-svc'
+  namespace: 'oecd-wellness-hub'
+
+spec:
+  ports:
+    - name: web
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+  selector:
+    app: oecd-wellness-hub-stage
+  type: ClusterIP
+
+---
+
+kind: StatefulSet
+apiVersion: apps/v1
+metadata:
+  name: oecd-wellness-hub-stage
+  namespace: oecd-wellness-hub
+  labels:
+    app: oecd-wellness-hub-stage
+spec:
+  selector:
+    matchLabels:
+      app: oecd-wellness-hub-stage
+  replicas: 1
+  template:
+    metadata:
+      namespace: oecd-wellness-hub
+      labels:
+        app: oecd-wellness-hub-stage
+    spec:
+      volumes:
+        - name: podinfo
+          downwardAPI:
+            items:
+              - path: labels
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.labels
+              - path: annotations
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.annotations
+            defaultMode: 420
+        - name: oecd-wellness-hub-stage
+          emptyDir: { }
+      containers:
+        - resources:
+            limits:
+              cpu: '3'
+              memory: 7000Mi
+            requests:
+              cpu: '2'
+              memory: 6000Mi
+          terminationMessagePath: /dev/termination-log
+          name: oecd-wellness-hub-stage
+          env:
+            - name: spring_profiles_active
+              value: 'stage'
+          securityContext:
+            capabilities: { }
+            privileged: false
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: podinfo
+              mountPath: /etc/metadata
+          terminationMessagePolicy: File
+          image: containers.dockerhub.com/organization/oecd-wellness-hub:${trigger["parameters"]["imageTag"]}
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 10
+      dnsPolicy: ClusterFirst
+      securityContext: { }
+      imagePullSecrets:
+        - name: ecdigital-cdconsole-bot-pull-secret
+      schedulerName: default-scheduler
+  
+  serviceName: oecd-wellness-hub-stage-svc
+  podManagementPolicy: OrderedReady
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      partition: 0
+
+

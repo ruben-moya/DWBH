@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html
+        class="no-js"
+         th:lang="${#locale.language}"
+        dir="ltr"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>OECD Digital Well Being Hub</title>
+</head>
+<body>
+<div class="header" th:fragment="header">
+    <div class="header__content hide-on-mobile hide-on-tablet">
+        <div class="header__left">
+            <a th:href="@{/}" th:text="#{fragments.header.title}">
+                Digital Well-being Hub
+            </a>
+        </div>
+        <div class="header__right">
+            <a class="header__link" th:href="@{/about}" th:text="#{fragments.header.about}">About OECD and Cisco</a>
+            <a class="header__link" th:href="@{/methodology}" th:text="#{fragments.header.methodology}">Methodology</a>
+            <a class="header__link" th:href="@{/data-confidentiality}"
+               th:text="#{fragments.header.data-confidentiality}">Data
+                confidentiality</a>
+            <a class="header__link" th:href="@{/contact}" th:text="#{fragments.header.contact}">Contact</a>
+            <div class="language-selector">
+                <a th:href="@{/(lang='en')}"
+                   th:classappend="${#locale.language == 'en'} ? 'active-lang' : ''"
+                   th:text="#{fragments.header.english}">English</a>
+                <a th:href="@{/(lang='fr')}"
+                   th:classappend="${#locale.language == 'fr'} ? 'active-lang' : ''"
+                   th:text="#{fragments.header.french}">French</a>
+                <a th:href="@{/(lang='es')}"
+                   th:classappend="${#locale.language == 'es'} ? 'active-lang' : ''"
+                   th:text="#{fragments.header.spanish}">Spanish</a>
+            </div>
+            <!--<button id="toggle-fullscreen">Toggle fullscreen</button>-->
+        </div>
+    </div>
+    <div class="header__content mobile hide-on-desktop">
+        <div class="header__left">
+            <a th:href="@{/}" th:text="#{fragments.header.title}">
+                Digital Well-being Hub
+            </a>
+        </div>
+        <div class="header__right">
+            <div class="language-selector">
+
+                <a th:href="@{/(lang='en')}"
+                   th:classappend="${#locale.language == 'en'} ? 'active-lang' : ''"
+                >En</a>
+                <a th:href="@{/(lang='fr')}"
+                   th:classappend="${#locale.language == 'fr'} ? 'active-lang' : ''"
+                >Fr</a>
+            </div>
+            <button id="mobile-toggle-button" class="header__menu-button" aria-label="Menu" aria-expanded="false"
+                    aria-controls="menu">
+                <img th:src="@{/images/icon-menu.svg}" th:alt="#{images.icon-menu}" width="24" height="24"/>
+            </button>
+        </div>
+        <div id="mobile-menu-content" class="mobile-menu-content is-hidden">
+            <div class="mobile-menu-content__header">
+                <span>Menu</span>
+                <button id="mobile-menu-close" class="header__menu-button">
+                    <img th:src="@{/images/icon-x.svg}" th:alt="#{images.icon-x}" width="24" height="24"/>
+                </button>
+            </div>
+            <div class="mobile-menu-content__links">
+                <a class="header__link" th:href="@{/about}" th:text="#{fragments.header.about}">About OECD and Cisco</a>
+                <a class="header__link" th:href="@{/methodology}"
+                   th:text="#{fragments.header.methodology}">Methodology</a>
+                <a class="header__link" target="_blank" th:href="@{/data-confidentiality}"
+                   th:text="#{fragments.header.data-confidentiality}">Data
+                    confidentiality</a>
+                <a class="header__link" th:href="@{/contact}" th:text="#{fragments.header.contact}">Contact</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html  th:lang="${#locale.language}">
+<head>
+    <title>OECD wrapper</title>
+</head>
+<body>
+<div style="max-width: 1248px; margin: 0 auto;">
+    <div style="background: #cacaca; height: 1000px;">
+    </div>
+
+    <iframe id="digital-well-being-hub" src="http://localhost:8080" width="100%" height="1200" allowfullscreen
+            style="border: none;"></iframe>
+    <!--<script>
+        (function () {
+            const iframe = document.querySelector('iframe#digital-well-being-hub');
+            if (!iframe) {
+                return;
+            }
+
+            window.addEventListener("scroll", sendMessageToIframe);
+            window.addEventListener("resize", sendMessageToIframe);
+            window.addEventListener("message", handleMessageFromIframe);
+
+            function handleMessageFromIframe(event) {
+                if (!iframe.src.startsWith(event.origin)) {
+                    return;
+                }
+                const data = event.data;
+                if (!data) {
+                    return;
+                }
+                if (data.type === "setHeight") {
+                    iframe.setAttribute("height", `${data.height}px`)
+                } else if (data.type === "scrollTo") {
+                    window.scrollTo({
+                        top: data.y + iframe.getBoundingClientRect().top + window.scrollY,
+                        behavior: "smooth"
+                    });
+                }
+            }
+
+            function sendMessageToIframe() {
+                const boundingClientRect = iframe.getBoundingClientRect();
+                iframe.contentWindow.postMessage({
+                    type: "iframePosition",
+                    iframeClientTop: boundingClientRect.top,
+                    windowInnerHeight: window.innerHeight,
+                    windowScrollY: window.scrollY
+                }, "*");
+            }
+        })();
+    </script>-->
+    <div style="background: #cacaca; height: 1000px;">
+    </div>
+</div>
+</body>
+</html>

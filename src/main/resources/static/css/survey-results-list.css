@@ -1,0 +1,23 @@
+.download-csv:any-link {
+    display: flex;
+    width: 384px;
+    height: 96px;
+    box-sizing: border-box;
+    padding: 24px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    border: 1px solid var(--Blue, #156DF9);
+    text-decoration: none;
+}
+
+.download-csv__text {
+    flex: 1;
+    color: var(--Midnight-blue, #101D40);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%; /* 24px */
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8">
+    <title>Indicator info</title>
+
+</head>
+<body>
+<section th:fragment="indicator-info-details(id, name, details)" class="modal info-details info-details--main-card"
+         th:attr="data-indicator=${id}, aria-labelledby=${'info-details__title-' + id}" role="dialog" aria-modal="true" th:id="${'info-details--main-card-' + id}">
+    <button class="close" aria-label="Close" th:title="#{survey.leave-confirmation.close}"
+            data-action="close">
+        <img th:src="@{/images/icon-close-black.svg}" th:alt="#{survey.leave-confirmation.close}" width="40"
+             height="40"/>
+    </button>
+    <div class="modal-inner">
+        <div class="info-details__animation">
+            <dotlottie-wc
+                    style="width: 300px; height: 300px;"
+                    data-th-data-src="@{'/animations/icon-animation-' + ${id} + '.json'}"
+            >
+            </dotlottie-wc>
+        </div>
+        <h1 class="info-details__title" th:text="${name}" th:id="${'info-details__title-' + id}">Indicator name</h1>
+        <th:block th:replace="${details}">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+            ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+            fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+            deserunt mollit anim id est laborum.
+        </th:block>
+    </div>
+</section>
+
+<section th:fragment="book-card(id, details)" class="modal info-details info-details--book-card"
+         th:attr="data-indicator=${id}" role="dialog" aria-modal="true" th:id="${'info-details--book-card-' + id}">
+    <button class="close" aria-label="Close" th:title="#{survey.leave-confirmation.close}"
+            data-action="close">
+        <img th:src="@{/images/icon-close-black.svg}" th:alt="#{survey.leave-confirmation.close}" width="40"
+             height="40"/>
+    </button>
+    <div class="modal-inner">
+        <th:block th:replace="${details}">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+            ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+            fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+            deserunt mollit anim id est laborum.
+        </th:block>
+    </div>
+</section>
+</body>
+</html>

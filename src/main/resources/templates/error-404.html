@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html  th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Page not found</title>
+    <link/>
+    <meta name="description" content=""/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <h1>404 Page not found</h1>
+    <p>The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+</div>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script></script>
+</th:block>
+</body>
+</html>

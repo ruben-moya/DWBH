@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"  th:lang="${#locale.language}">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Survey</title>
+    <link rel="stylesheet" th:href="@{/css/survey-results-list.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description" content=""/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <p><a download target="_blank" class="download-csv" th:href="@{/admin/csv/export}"><img
+            th:alt="#{images.icon-submit-checkmark}"
+            th:src="@{/images/icon-download.svg}"
+            width="24"
+            height="24">
+        <span class="download-csv__text">Download csv</span>
+    </a></p>
+    <p>Most recent [[${surveyResponseDocuments.size()}]] results are listed below:</p>
+    <table class="links-to-survey-results table">
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Survey results link</th>
+            <th>Answer count</th>
+            <th>Seconds to complete</th>
+            <th>Potential bot</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="surveyResponseDocument, iterStat : ${surveyResponseDocuments}">
+            <td th:text="${#temporals.format(surveyResponseDocument.createdAt, 'dd/MMM/yyyy HH:mm')}"></td>
+            <td>
+                <a th:href="@{/admin/survey-results/{id}(id=${surveyResponseDocument.id})}"
+                   th:text="${surveyResponseDocument.id}"></a>
+            </td>
+            <td>
+                <span th:text="${surveyResponseDocument.answers.size()}"></span>
+            </td>
+            <td>
+                <span th:text="${surveyResponseDocument.timeToComplete}"></span>
+            </td>
+            <td>
+                <span th:text="${submittedByBot[iterStat.index] ? 'Yes': 'No'}"></span>
+            </td>
+    </table>
+</div>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script></script>
+</th:block>
+</body>
+</html>

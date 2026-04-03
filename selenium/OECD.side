@@ -1,0 +1,841 @@
+{
+  "id": "72d27081-05a5-41ef-a9a5-b7f8ad1c07ff",
+  "version": "2.0",
+  "name": "OECD",
+  "url": "http://localhost:8080",
+  "tests": [{
+    "id": "550b8dab-f6d7-4d55-963c-bdcf8383e1ed",
+    "name": "Fill out survey",
+    "commands": [{
+      "id": "a8bc2d65-2c87-4df9-af7d-44569e952c45",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "459cfbdd-a05a-417e-bf51-299b429833b3",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1997x1392",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "41278e7d-a594-4d51-bed3-24727d96dc2d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.cta--primary > .cta__text > span",
+      "targets": [
+        ["css=.cta--primary > .cta__text > span", "css:finder"],
+        ["xpath=//span/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "38a4216d-3b72-4b06-a66b-3bf6444de2bf",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=Start now",
+      "targets": [
+        ["linkText=Start now", "linkText"],
+        ["css=.survey-start-button", "css:finder"],
+        ["xpath=//a[contains(text(),'Start now')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/survey')]", "xpath:href"],
+        ["xpath=//p/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Start now')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "2b49f837-77c6-4ecb-86df-d29a24e480b3",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-0 > label",
+      "targets": [
+        ["css=.option-0 > label", "css:finder"],
+        ["xpath=//label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "bfe79ef7-c11c-4d15-b0e4-a408df4e788b",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "fa75dee9-d902-4661-8656-5d022f39a008",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-4 > label",
+      "targets": [
+        ["css=.option-4 > label", "css:finder"],
+        ["xpath=//div[5]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'4')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5e42341e-96b9-420e-926a-ba1050c27184",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "b7ef3683-dc13-497d-9a8d-0bf3807b0e8a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-3 .radio",
+      "targets": [
+        ["css=.option-3 .radio", "css:finder"],
+        ["xpath=//div[4]/label/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "158d1a43-6755-4277-9e19-85ee2755b5f7",
+      "comment": "",
+      "command": "click",
+      "target": "css=.question-footer",
+      "targets": [
+        ["css=.question-footer", "css:finder"],
+        ["xpath=//form/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ec112c2f-444b-476e-8d07-778198771aaa",
+      "comment": "",
+      "command": "click",
+      "target": "name=_eventId_next",
+      "targets": [
+        ["name=_eventId_next", "name"],
+        ["css=button:nth-child(1)", "css:finder"],
+        ["xpath=//button[@name='_eventId_next']", "xpath:attributes"],
+        ["xpath=//form/div[2]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "7bc89d49-ab6c-4623-8ad8-debdae09fdb1",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(14) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(14) .radio", "css:finder"],
+        ["xpath=//div[14]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f9f04710-7b15-4e57-a865-30d1246c8421",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(22) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(22) .radio", "css:finder"],
+        ["xpath=//div[22]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4c62a7a9-b85b-4d7d-b24e-39b5a81ebb09",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(31) > label",
+      "targets": [
+        ["css=.response-option:nth-child(31) > label", "css:finder"],
+        ["xpath=//div[31]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1b67c645-a841-47a6-a9ac-a460ecead735",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(38) > label",
+      "targets": [
+        ["css=.response-option:nth-child(38) > label", "css:finder"],
+        ["xpath=//div[38]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7a740e72-a255-46a8-b8f1-77df56f6507b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(47) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(47) .radio", "css:finder"],
+        ["xpath=//div[47]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "63b5504c-ca34-4231-b23b-33caf22f0e16",
+      "comment": "",
+      "command": "click",
+      "target": "name=_eventId_next",
+      "targets": [
+        ["name=_eventId_next", "name"],
+        ["css=button:nth-child(1)", "css:finder"],
+        ["xpath=//button[@name='_eventId_next']", "xpath:attributes"],
+        ["xpath=//form/div[2]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5c2e3f01-b64f-4533-9257-dbfdfdfd471d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-3 > label",
+      "targets": [
+        ["css=.option-3 > label", "css:finder"],
+        ["xpath=//div[4]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'A car with built-in wireless internet connection')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5c330d74-7a72-4b30-b28b-cf02fa56a6ed",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-2 .response-option__label",
+      "targets": [
+        ["css=.option-2 .response-option__label", "css:finder"],
+        ["xpath=//div[3]/label/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Toys connected to the internet, such as robot toys (including educational) or dolls')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a71501b4-3932-4820-8612-aed01bc08ba3",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "9426cccd-a2ec-4a95-9454-87386f368c32",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-4 > label",
+      "targets": [
+        ["css=.option-4 > label", "css:finder"],
+        ["xpath=//div[5]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'Nervous')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a608b431-d35b-480f-9de5-de56e95d0ab6",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-5 > label",
+      "targets": [
+        ["css=.option-5 > label", "css:finder"],
+        ["xpath=//div[6]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'Guilty')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6d9c2bdc-f97c-4cba-bd3d-4dba285b0e35",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "419d5f23-98ef-4342-ab64-c76169504753",
+      "comment": "",
+      "command": "click",
+      "target": "id=option-price",
+      "targets": [
+        ["id=option-price", "id"],
+        ["css=#option-price", "css:finder"],
+        ["xpath=//div[@id='option-price']", "xpath:attributes"],
+        ["xpath=//div[@id='choice-ordering']/div/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ebb87bd6-b7f9-4ccf-9641-47e7e20b8217",
+      "comment": "",
+      "command": "click",
+      "target": "id=option-technical_characteristics",
+      "targets": [
+        ["id=option-technical_characteristics", "id"],
+        ["css=#option-technical_characteristics", "css:finder"],
+        ["xpath=//div[@id='option-technical_characteristics']", "xpath:attributes"],
+        ["xpath=//div[@id='choice-ordering']/div/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f79f15e3-a4e1-4b76-aa52-c6ee681a22a4",
+      "comment": "",
+      "command": "click",
+      "target": "id=option-eco_design",
+      "targets": [
+        ["id=option-eco_design", "id"],
+        ["css=#option-eco_design", "css:finder"],
+        ["xpath=//div[@id='option-eco_design']", "xpath:attributes"],
+        ["xpath=//div[@id='choice-ordering']/div/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "bf3471af-c9ec-4b74-aca2-5c9ff73c3c3c",
+      "comment": "",
+      "command": "doubleClick",
+      "target": "id=option-eco_design",
+      "targets": [
+        ["id=option-eco_design", "id"],
+        ["css=#option-eco_design", "css:finder"],
+        ["xpath=//div[@id='option-eco_design']", "xpath:attributes"],
+        ["xpath=//div[@id='choice-ordering']/div[2]/div[3]/div[2]", "xpath:idRelative"],
+        ["xpath=//div/div/div[2]/div[3]/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "411c8592-c15e-4ffd-89a8-d43643d29b92",
+      "comment": "",
+      "command": "click",
+      "target": "id=option-energy_efficiency",
+      "targets": [
+        ["id=option-energy_efficiency", "id"],
+        ["css=#option-energy_efficiency", "css:finder"],
+        ["xpath=//div[@id='option-energy_efficiency']", "xpath:attributes"],
+        ["xpath=//div[@id='choice-ordering']/div/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "11eda5d8-22bd-4251-a956-69890836a004",
+      "comment": "",
+      "command": "click",
+      "target": "css=#option-possibility_of_extending_the_life_span > .choice-ordering-item__text",
+      "targets": [
+        ["css=#option-possibility_of_extending_the_life_span > .choice-ordering-item__text", "css:finder"],
+        ["xpath=//div[@id='option-possibility_of_extending_the_life_span']/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "14746156-e3cb-40c2-a280-9a4a901b7e1d",
+      "comment": "",
+      "command": "doubleClick",
+      "target": "css=#option-possibility_of_extending_the_life_span > .choice-ordering-item__text",
+      "targets": [
+        ["css=#option-possibility_of_extending_the_life_span > .choice-ordering-item__text", "css:finder"],
+        ["xpath=//div[@id='option-possibility_of_extending_the_life_span']/div", "xpath:idRelative"],
+        ["xpath=//div[5]/div[2]/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "157a5aa2-24ed-4afc-82f7-805fe3bac693",
+      "comment": "",
+      "command": "click",
+      "target": "css=#option-take_back_scheme_by_manufacturer_or_seller > .choice-ordering-item__text",
+      "targets": [
+        ["css=#option-take_back_scheme_by_manufacturer_or_seller > .choice-ordering-item__text", "css:finder"],
+        ["xpath=//div[@id='option-take_back_scheme_by_manufacturer_or_seller']/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4b72c7c5-55dd-4d1c-b5c5-e5316176679d",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "c1ee99cd-25dd-4313-9097-c579a8ee48e3",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-1 > label",
+      "targets": [
+        ["css=.option-1 > label", "css:finder"],
+        ["xpath=//div[2]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'No')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e3897c9e-f904-4b61-8194-e2f73d837a56",
+      "comment": "",
+      "command": "click",
+      "target": "name=_eventId_next",
+      "targets": [
+        ["name=_eventId_next", "name"],
+        ["css=button:nth-child(1)", "css:finder"],
+        ["xpath=//button[@name='_eventId_next']", "xpath:attributes"],
+        ["xpath=//form/div[2]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "68125961-c965-4473-8450-de32cdafc0ee",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-0 > label",
+      "targets": [
+        ["css=.option-0 > label", "css:finder"],
+        ["xpath=//label", "xpath:position"],
+        ["xpath=//label[contains(.,'Yes')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "f339c386-4bdb-44ad-8edc-cde6fd732123",
+      "comment": "",
+      "command": "click",
+      "target": "css=.question-footer",
+      "targets": [
+        ["css=.question-footer", "css:finder"],
+        ["xpath=//form/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "746d355b-b493-48bd-98d6-c103a758b091",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d4ea875b-6917-44fc-95b5-982584ff4393",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-1 > label",
+      "targets": [
+        ["css=.option-1 > label", "css:finder"],
+        ["xpath=//div[2]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'No')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "febf4e6f-87b8-41c5-bc38-9db6b45768a7",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d0c13204-40a9-45b3-a491-f5b97a94c736",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-1 .response-option__label",
+      "targets": [
+        ["css=.option-1 .response-option__label", "css:finder"],
+        ["xpath=//div[2]/label/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Yes, but it was not helpful')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5cdeed04-543c-46ae-a89f-02dc8686c304",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5612b274-dee8-4c57-9d8b-cb63645fe02d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-options",
+      "targets": [
+        ["css=.response-options", "css:finder"],
+        ["xpath=//form/div/div[2]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "09d0fe88-60be-47b2-b8a9-12ca66f7b46a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-1 .response-option__label",
+      "targets": [
+        ["css=.option-1 .response-option__label", "css:finder"],
+        ["xpath=//div[2]/label/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Maybe')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "9194cb09-83f1-4bc8-98ef-5aac5354b96f",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "87aad031-7e29-4b72-a615-bd6135aedec3",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-3 > label",
+      "targets": [
+        ["css=.option-3 > label", "css:finder"],
+        ["xpath=//div[4]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'Having social network, cloud or email account hacked')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "ff3e9453-7562-4dd8-a49f-4ae262c774e7",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-4 > label",
+      "targets": [
+        ["css=.option-4 > label", "css:finder"],
+        ["xpath=//div[5]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'Being asked for a payment in return for getting back control of a device')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d6236113-c94d-45cc-9611-502e5849ed13",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6ee8bf76-de15-4edf-a6db-50024d79a006",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-1 .response-option__label",
+      "targets": [
+        ["css=.option-1 .response-option__label", "css:finder"],
+        ["xpath=//div[2]/label/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Yes, more than once in three months but not every month')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "ccf3021a-2a02-48a5-8dde-f03cca6cb19a",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "7b27dddc-4a06-422f-9005-4e6748ada627",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(14) > label",
+      "targets": [
+        ["css=.response-option:nth-child(14) > label", "css:finder"],
+        ["xpath=//div[14]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "86220ba1-04f1-4666-96c6-54ac9eddc0e9",
+      "comment": "",
+      "command": "click",
+      "target": "css=.single-choice-matrix",
+      "targets": [
+        ["css=.single-choice-matrix", "css:finder"],
+        ["xpath=//form/div/div[2]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ee3f8a0a-f0b7-4cf6-b7fe-568c03bdd4fc",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(23) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(23) .radio", "css:finder"],
+        ["xpath=//div[23]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "23ea0857-51d7-4f42-85e9-895bf5a4cb21",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(30) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(30) .radio", "css:finder"],
+        ["xpath=//div[30]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "620a9762-3d24-4b00-89a9-a17f077e0cf4",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(47) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(47) .radio", "css:finder"],
+        ["xpath=//div[47]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a69f8556-c979-470d-ab66-202067b1f3a6",
+      "comment": "",
+      "command": "click",
+      "target": "css=.single-choice-matrix",
+      "targets": [
+        ["css=.single-choice-matrix", "css:finder"],
+        ["xpath=//form/div/div[2]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b2cdd78f-4b09-47bb-8d52-7fbf3442f8b5",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(53) > label",
+      "targets": [
+        ["css=.response-option:nth-child(53) > label", "css:finder"],
+        ["xpath=//div[53]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "35d95c71-1421-4933-adf1-d5b4d35cbe21",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(60) > label",
+      "targets": [
+        ["css=.response-option:nth-child(60) > label", "css:finder"],
+        ["xpath=//div[60]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1e8dc0e9-05cd-4d2d-a581-baf1e126b437",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(67) > label",
+      "targets": [
+        ["css=.response-option:nth-child(67) > label", "css:finder"],
+        ["xpath=//div[67]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b725226e-433f-4a42-a465-5e734d8b6660",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(76) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(76) .radio", "css:finder"],
+        ["xpath=//div[76]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f6464546-8964-42de-af3c-e8cc29f71355",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(85) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(85) .radio", "css:finder"],
+        ["xpath=//div[85]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e699b3ad-bfac-45bd-89cc-cc490f44518b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(94) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(94) .radio", "css:finder"],
+        ["xpath=//div[94]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1fca2f98-f5e3-485f-899b-04c1b4f75742",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(101) > label",
+      "targets": [
+        ["css=.response-option:nth-child(101) > label", "css:finder"],
+        ["xpath=//div[101]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "fd1f574d-7670-4323-984d-4f426d7d707d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(39) .radio",
+      "targets": [
+        ["css=.response-option:nth-child(39) .radio", "css:finder"],
+        ["xpath=//div[39]/label/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4791f1a0-04dd-4d21-bd8d-fcbda18f90f7",
+      "comment": "",
+      "command": "click",
+      "target": "name=_eventId_next",
+      "targets": [
+        ["name=_eventId_next", "name"],
+        ["css=button:nth-child(1)", "css:finder"],
+        ["xpath=//button[@name='_eventId_next']", "xpath:attributes"],
+        ["xpath=//form/div[2]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a5c22454-e861-4c7f-808b-327a658753b5",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-4 > label",
+      "targets": [
+        ["css=.option-4 > label", "css:finder"],
+        ["xpath=//div[5]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'None or almost none of it')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "133df99a-8894-41b8-8c97-1dc6b1d0bc06",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "cd7fc439-34ad-4803-97e4-24edd62d73ca",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-2 > label",
+      "targets": [
+        ["css=.option-2 > label", "css:finder"],
+        ["xpath=//div[3]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'No effect on it')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "3dfa58a9-5041-4876-8e98-aa347b052934",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "64ebdd38-4183-4567-bf63-6638a8bcd8a0",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-10 > label",
+      "targets": [
+        ["css=.option-10 > label", "css:finder"],
+        ["xpath=//div[11]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "61218d95-7c2a-4a02-bce8-731e95acdf50",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "7b8943fd-346c-440f-9704-af95ed60378b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.option-6 > label",
+      "targets": [
+        ["css=.option-6 > label", "css:finder"],
+        ["xpath=//div[7]/label", "xpath:position"],
+        ["xpath=//label[contains(.,'6')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "0486b329-0e60-4124-8305-80734d36c9ac",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "c77f8752-01d0-4c9d-8bed-0691e53be88e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(11) > label",
+      "targets": [
+        ["css=.response-option:nth-child(11) > label", "css:finder"],
+        ["xpath=//div[11]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "eeea34d7-4c49-4fbe-b850-539429c75752",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(17) > label",
+      "targets": [
+        ["css=.response-option:nth-child(17) > label", "css:finder"],
+        ["xpath=//div[17]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "03303350-688d-4461-a80a-ab66127c497c",
+      "comment": "",
+      "command": "click",
+      "target": "css=.response-option:nth-child(23) > label",
+      "targets": [
+        ["css=.response-option:nth-child(23) > label", "css:finder"],
+        ["xpath=//div[23]/label", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0f933768-193d-4343-8b74-d2c8b1eb5f04",
+      "comment": "",
+      "command": "click",
+      "target": "css=button > span",
+      "targets": [
+        ["css=button > span", "css:finder"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Next question')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "b1a84972-9b0f-4edf-9a47-4405dd02566f",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["http://localhost:8080/"],
+  "plugins": []
+}

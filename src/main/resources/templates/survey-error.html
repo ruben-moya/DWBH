@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title th:text="#{survey-error.title}"></title>
+    <link rel="stylesheet" th:href="@{/css/survey-error.css(v=${@environment.getProperty('build.version')})}">
+    <meta name="description" content=""/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <h2>Survey error</h2>
+    <th:block th:if="${lastFlowExecutionUrl}">
+        <p th:text="#{survey-error.message-resume}">Resume message</p>
+        <p><a class="cta cta--primary cta--resume-survey" th:href="@{${lastFlowExecutionUrl}}"
+              th:text="#{survey-error.button-resume}">Resume
+            survey</a></p>
+        <p th:text="#{survey-error.message-start-over}">Start over message</p>
+    </th:block>
+    <p><a class="cta cta--start-over" th:href="@{/survey-intro}" th:text="#{survey-error.button-start-over}">Start
+        over</a></p>
+</div>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script></script>
+</th:block>
+</body>
+</html>

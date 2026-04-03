@@ -1,0 +1,79 @@
+﻿apiVersion: cae.openshift.com/v1
+kind: GSLBDeployment
+metadata:
+  name: wellness-hub.cisco.com
+  namespace: oecd-wellness-hub
+spec:
+  globalHostname: wellness-hub.cisco.com
+  healthProbe:
+    port: 443
+    successRetries: 1
+    retries: 3
+    requestType: GET
+    downTimeInSeconds: 30
+    url: /gslb-probe
+    intervalInSeconds: 20
+    httpResponseCode: 200
+    protocol: HTTPS
+    responseTimeoutInSeconds: 15
+  persistenceType: SourceIP
+  resetPersistence: false
+  routingAlgorithm: RTT
+  ssoAuthConfig:
+    contexts:
+      - context: /gslb-probe
+        contextMatch: exact
+        policyType: public
+      - context: /admin
+        contextMatch: prefix
+        policyType: web
+      - context: /
+        contextMatch: prefix
+        policyType: public
+    policy:
+      web:
+        allow:
+          - paths:
+              - path: /admin
+                pathMatch: prefix
+            when:
+              - kind: emailId
+                values:
+                  - someone@cisco.com
+                  - martine.zaida@oecd.org
+                  - ziga.zarnic@oecd.org
+        authFlavor: passwordless
+    provider:
+      cors: application
+      idp: okta
+      sso: platform
+  targets:
+    - serviceName: oecd-wellness-hub-prod-svc
+      enable: true
+      projectName: oecd-wellness-hub
+      name: wellness-hub-stage-rcdn
+      globalRouteName: wellness-hub-prod-rcdn-gslb
+      targetPort: web
+      failoverMode: active
+      weight: 100
+      cluster: cae-prd-rcdn2
+    - serviceName: oecd-wellness-hub-prod-svc
+      enable: true
+      projectName: oecd-wellness-hub
+      name: wellness-hub-stage-rtp
+      globalRouteName: wellness-hub-prod-rtp-gslb
+      targetPort: web
+      failoverMode: active
+      weight: 100
+      cluster: cae-prd-rtp
+    - serviceName: oecd-wellness-hub-prod-svc
+      enable: true
+      projectName: oecd-wellness-hub
+      name: wellness-hub-stage-alln
+      globalRouteName: wellness-hub-prod-alln-gslb
+      targetPort: web
+      failoverMode: active
+      weight: 100
+      cluster: cae-prd-alln2
+  timeout: 60
+

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Survey</title>
+    <link rel="stylesheet" th:href="@{/css/survey-intro.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description"
+          content="The Digital Well-being Survey collects evidence about digital behaviours and experiences to understand the inequalities and opportunities of digital life for different people."/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="icons-row">
+    <dotlottie-wc class="icons-row-animation" autoplay th:src="@{/animations/animated-icons-row.json}">
+    </dotlottie-wc>
+</div>
+<div class="content align-center width-791">
+    <h1 class="survey-intro-header title-300" th:text="#{survey-intro.header}">In about 15 minutes, you can help us understand
+        more about your digital life and
+        well-being. Once you’re done,
+        see how your digital life and well-being compare with others.</h1>
+    <div><a class="survey-start-button" th:href="@{/survey}" th:text="#{survey-intro.start-now}" autofocus>Start now</a>
+    </div>
+    <p class="small-print"
+       th:utext="${#messages.msg('survey-intro.p1', '/methodology', '/data-confidentiality')}">Find
+        out more about our research <a href="/methodology">methodology</a>
+        and how we
+        protect your data.</p>
+
+</div>
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script th:src="@{/vendor/dotlottie-wc/dist/dotlottie-wc.js}" type="module"></script>
+</th:block>
+</body>
+</html>

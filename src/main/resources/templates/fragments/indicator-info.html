@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8">
+    <title>Indicator info</title>
+
+</head>
+<body>
+<div th:fragment="indicator-info(id, name)" class="info"
+     th:attr="data-indicator=${id}, aria-controls=${'info-details--main-card-' + id}" role="button" tabindex="0">
+    <div class="info__text" th:text="${name}">
+        Indicator name
+    </div>
+</div>
+<div th:fragment="indicator-info-list(id, name)" class="info-list-item"
+     th:attr="data-indicator=${id}, aria-controls=${'info-details--main-card-' + id}" tabindex="0" role="button">
+    <span class="info-list__icon">
+        <svg class="info-list__subtract-bottom" width="6" height="7" viewBox="0 0 6 7" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <path id="Subtract" d="M6 6.5V0.5C6 3.81371 3.31371 6.5 0 6.5H6Z" fill="white"/>
+        </svg>
+
+        <span class="info-list__dot"><img th:src="@{${'/images/icon-' + id + '.svg'}}"
+                                          th:alt="${name +  'icon'}" width="20" height="20"></span>
+        <svg class="info-list__subtract-bottom" width="6" height="7" viewBox="0 0 6 7" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+<path id="Subtract" d="M6 0.5V6.5C6 3.18629 3.31371 0.5 0 0.5H6Z" fill="white"/>
+</svg>
+
+
+    </span>
+    <div class="info-list__text" th:text="${name}">
+        Indicator name
+    </div>
+</div>
+</body>
+</html>

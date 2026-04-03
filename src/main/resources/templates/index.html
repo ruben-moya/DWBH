@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document::head(~{::title}, ~{::link}, ~{::meta}, false)}">
+    <title>OECD Digital Well-being Hub</title>
+    <link rel="stylesheet" th:href="@{/css/homepage.css(v=${@environment.getProperty('build.version')})}"/>
+    <link rel="stylesheet" th:href="@{/css/info-details-popup.css(v=${@environment.getProperty('build.version')})}">
+    <link rel="stylesheet" th:href="@{/css/indicators-circle.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description"
+          content="The Digital Well-being Hub combines real-time survey data with existing research to better understand the impact of digital technology on life and well-being."/>
+</head>
+<body class="page-homepage">
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <h1 class="title-600" th:text="#{index.intro-header}">The OECD Digital Well-being Hub in collaboration with
+        Cisco</h1>
+</div>
+<div class="content two-column">
+    <div class="content__left">
+        <div class="intro-text" th:utext="#{index.intro-text}">
+            <p>Your digital life is unique to you. It's how you learn, work, and connect with the people and the
+                services
+                that help you.</p>
+            <p>And only you can tell us how that feels.</p>
+            <p>Through our interactive Digital Well-being Explorer, we combine insights from
+                science, data and your digital
+                experience. You can learn how you can benefit from new technologies and what you should watch out for
+                when
+                you use them.</p>
+        </div>
+
+        <p class="margin-bottom--2">
+            <a class="cta cta--primary" th:href="@{/survey-intro}" autofocus>
+                <img class="cta__icon-left" th:src="@{/images/icon-comment.svg}" th:alt="#{images.icon-comment}"
+                     width="24" height="24"/><span
+                    class="cta__text"><span
+                    th:text="#{index.cta-survey}">Tell us about your digital life</span></span><img
+                    class="cta__icon-right" th:src="@{/images/icon-arrow-right.svg}" width="24" height="24"
+                    th:alt="#{images.icon-arrow-right}"/>
+            </a>
+        </p>
+        <p class="margin-bottom--3" th:text="#{index.cta-header}">Explore how digital life affects people</p>
+        <div class="cta-buttons">
+            <a class="cta" th:href="@{/digital-well-being-explorer}">
+                <img class="cta__icon-left" th:src="@{/images/icon-data.svg}" th:alt="#{images.icon-data}" width="24"
+                     height="24"/><span
+                    class="cta__text"><span
+                    th:text="#{index.cta-2}">Learn from the science</span></span>
+            </a>
+            <a class="cta" th:href="@{/data-insights}">
+                <img class="cta__icon-left" th:src="@{/images/icon-bar-chart.svg}"
+                     th:alt="#{images.icon-bar-chart}" width="24" height="24"/><span
+                    class="cta__text"><span th:text="#{index.cta-1}">Explore the data</span></span>
+            </a>
+        </div>
+        <p th:utext="${#messages.msg('index.research-info', '/methodology', '/data-confidentiality')}">
+            Find out more about our research <a th:href="@{/methodology}">methodology</a> and how <a
+                th:href="@{/data-confidentiality}">we protect your data</a>.</p>
+    </div>
+    <div class="content__right">
+        <div class="circle-wrapper">
+            <div class="indicator-circle-animation">
+                <dotlottie-wc
+                        autoplay
+                        th:src="@{/animations/indicator-circle-animation.json}"
+                        style="width: 440px; height: 440px;"
+                >
+                </dotlottie-wc>
+            </div>
+            <div class="circle" id="indicators-circle" role="none">
+                <svg class="indicator-circle-svg" width="589" height="588" viewBox="0 0 589 588" fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path data-indicator="digital-infrastructure"
+                          th:attr="aria-label=#{indicator.digital-infrastructure}"
+                          aria-controls="info-details--main-card-digital-infrastructure"
+                          role="button"
+                          aria-haspopup="dialog"
+                          tabindex="0"
+                          d="M440.744 86.0281C438.175 89.5637 433.251 90.3719 429.598 87.9734C393.971 64.5824 351.905 50.1941 306.633 48.0431C302.27 47.8358 298.762 44.2886 298.762 39.92V7.89577C298.762 3.43578 302.413 -0.17402 306.869 0.00648756C362.508 2.26019 414.163 19.9767 457.653 48.9746C461.363 51.4478 462.19 56.51 459.569 60.1167L440.744 86.0281Z"
+                          fill="#00BCEB"/>
+                    <path data-indicator="work-and-job-quality"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.work-and-job-quality}"
+                          aria-controls="info-details--main-card-work-and-job-quality"
+                          d="M535.005 211.496C530.851 212.846 526.394 210.608 524.845 206.524C509.162 165.183 482.657 129.168 448.789 101.939C445.387 99.2035 444.639 94.2774 447.204 90.7459L466.03 64.8349C468.653 61.224 473.732 60.4499 477.23 63.2222C519.011 96.3365 551.581 140.568 570.47 191.448C572.022 195.63 569.717 200.217 565.475 201.596L535.005 211.496Z"
+                          fill="#197EBE"/>
+                    <path data-indicator="health"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.health}"
+                          aria-controls="info-details--main-card-health"
+                          d="M537.473 368.417C533.32 367.068 531.03 362.641 532.175 358.428C537.774 337.822 540.762 316.141 540.762 293.762C540.762 271.383 537.774 249.702 532.175 229.096C531.03 224.882 533.32 220.455 537.473 219.106L567.943 209.206C572.186 207.827 576.748 210.183 577.949 214.481C584.995 239.702 588.762 266.292 588.762 293.762C588.762 321.232 584.995 347.821 577.949 373.043C576.748 377.34 572.186 379.696 567.943 378.318L537.473 368.417Z"
+                          fill="#7E3874"/>
+                    <path data-indicator="knowledge-and-skills"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.knowledge-and-skills}"
+                          aria-controls="info-details--main-card-knowledge-and-skills"
+                          d="M447.206 496.776C444.641 493.244 445.389 488.318 448.791 485.583C482.658 458.353 509.162 422.339 524.845 380.999C526.395 376.915 530.851 374.677 535.005 376.027L565.475 385.927C569.717 387.306 572.023 391.893 570.47 396.075C551.582 446.954 519.013 491.185 477.232 524.3C473.734 527.072 468.655 526.298 466.032 522.687L447.206 496.776Z"
+                          fill="#7FAC3E"/>
+                    <path data-indicator="environmental-quality"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.environmental-quality}"
+                          aria-controls="info-details--main-card-environmental-quality"
+                          d="M298.762 547.603C298.762 543.235 302.27 539.688 306.633 539.48C351.905 537.329 393.973 522.94 429.6 499.549C433.253 497.15 438.177 497.958 440.746 501.494L459.571 527.405C462.192 531.012 461.365 536.074 457.655 538.548C414.165 567.546 362.509 585.263 306.869 587.517C302.413 587.698 298.762 584.088 298.762 579.628V547.603Z"
+                          fill="#21A454"/>
+                    <path data-indicator="life-satisfaction"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.life-satisfaction}"
+                          aria-controls="info-details--main-card-life-satisfaction"
+                          d="M148.778 501.494C151.347 497.959 156.27 497.15 159.923 499.549C195.551 522.941 237.618 537.329 282.89 539.48C287.254 539.688 290.761 543.235 290.761 547.603V579.628C290.761 584.088 287.111 587.698 282.654 587.517C227.014 585.263 175.358 567.546 131.868 538.548C128.159 536.075 127.332 531.012 129.952 527.406L148.778 501.494Z"
+                          fill="#E4632F"/>
+                    <path data-indicator="personal-safety"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.personal-safety}"
+                          aria-controls="info-details--main-card-personal-safety"
+                          d="M54.5191 376.027C58.6731 374.677 63.1294 376.915 64.6786 380.999C80.3616 422.339 106.866 458.354 140.734 485.583C144.136 488.319 144.884 493.245 142.318 496.776L123.492 522.687C120.869 526.298 115.791 527.072 112.293 524.3C70.5115 491.186 37.9421 446.954 19.0538 396.075C17.5014 391.893 19.807 387.306 24.0492 385.927L54.5191 376.027Z"
+                          fill="#606060"/>
+                    <path data-indicator="work-life-balance"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.work-life-balance}"
+                          aria-controls="info-details--main-card-work-life-balance"
+                          d="M52.0513 219.106C56.2041 220.455 58.4943 224.882 57.3493 229.096C51.75 249.701 48.7617 271.383 48.7617 293.762C48.7617 316.141 51.75 337.822 57.3493 358.427C58.4943 362.641 56.2041 367.068 52.0513 368.417L21.5815 378.317C17.338 379.696 12.7758 377.34 11.5753 373.042C4.52906 347.821 0.761719 321.231 0.761719 293.762C0.761719 266.292 4.52908 239.702 11.5753 214.481C12.7759 210.183 17.3381 207.827 21.5815 209.206L52.0513 219.106Z"
+                          fill="#982825"/>
+                    <path data-indicator="social-connections"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.social-connections}"
+                          aria-controls="info-details--main-card-social-connections"
+                          d="M142.32 90.7456C144.885 94.2772 144.137 99.2033 140.735 101.939C106.867 129.168 80.3618 165.183 64.6786 206.524C63.1294 210.608 58.6731 212.846 54.5191 211.496L24.0492 201.596C19.807 200.218 17.5014 195.63 19.0538 191.449C37.9424 140.568 70.5125 96.3363 112.295 63.2219C115.793 60.4497 120.871 61.2238 123.494 64.8346L142.32 90.7456Z"
+                          fill="#DA4C60"/>
+                    <path data-indicator="civic-engagement"
+                          tabindex="0"
+                          role="button"
+                          th:attr="aria-label=#{indicator.civic-engagement}"
+                          aria-controls="info-details--main-card-civic-engagement"
+                          d="M290.761 7.89577C290.761 3.43578 287.111 -0.174019 282.654 0.00648749C227.015 2.26018 175.36 19.9766 131.87 48.9743C128.161 51.4475 127.334 56.5097 129.954 60.1164L148.78 86.0278C151.349 89.5634 156.272 90.3716 159.925 87.9731C195.552 64.5823 237.619 50.1941 282.89 48.0431C287.253 47.8357 290.761 44.2886 290.761 39.92V7.89577Z"
+                          fill="#DDA900"/>
+                </svg>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('digital-infrastructure', #{indicator.digital-infrastructure})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('work-and-job-quality', #{indicator.work-and-job-quality})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('health', #{indicator.health})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('knowledge-and-skills', #{indicator.knowledge-and-skills})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('environmental-quality', #{indicator.environmental-quality})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('life-satisfaction', #{indicator.life-satisfaction})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('personal-safety', #{indicator.personal-safety})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('work-life-balance', #{indicator.work-life-balance})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('social-connections', #{indicator.social-connections})}">
+                </div>
+
+                <div th:replace="~{fragments/indicator-info :: indicator-info('civic-engagement', #{indicator.civic-engagement})}">
+                </div>
+            </div>
+        </div>
+        <div id="indicators-list" class="indicator-list hide-on-tablet hide-on-desktop">
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('digital-infrastructure', #{indicator.digital-infrastructure})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('work-and-job-quality', #{indicator.work-and-job-quality})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('health', #{indicator.health})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('knowledge-and-skills', #{indicator.knowledge-and-skills})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('environmental-quality', #{indicator.environmental-quality})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('life-satisfaction', #{indicator.life-satisfaction})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('personal-safety', #{indicator.personal-safety})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('work-life-balance', #{indicator.work-life-balance})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('social-connections', #{indicator.social-connections})}">
+            </div>
+
+            <div th:replace="~{fragments/indicator-info :: indicator-info-list('civic-engagement', #{indicator.civic-engagement})}">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content">
+    <div class="info-details-modal-layer modal-layer">
+
+    </div>
+    <div class="modal-container">
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('digital-infrastructure', #{indicator.digital-infrastructure}, ~{::#details_digital-infrastructure})}">
+            <div id="details_digital-infrastructure">
+                <p th:text="#{index.indicators-popups.digital-infrastructure.description}">We don't often see it, but
+                    digital infrastructure is everywhere, connecting us to our digital life. It
+                    includes the networks, cybersecurity, systems, programmes, and data we need to access the Internet
+                    and
+                    use our connected devices. It's how we work, access support services and interact with our families,
+                    friends, colleagues, and wider society.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.digital-infrastructure.subheader}">Find out about the effects
+                    of digital infrastructure on our lives:</h2>
+                <ul th:utext="#{index.indicators-popups.digital-infrastructure.list}">
+                    <li>Access: Share of population with access to at least a 4G mobile broadband network</li>
+                    <li>Affordability: Cost of data-only mobile broadband</li>
+                    <li>Inequality: Ratio of internet usage of the top 20% income quintile relative to the bottom 20%
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('work-and-job-quality', #{indicator.work-and-job-quality}, ~{::#details_work-and-job-quality})}">
+            <div id="details_work-and-job-quality">
+                <p th:text="#{index.indicators-popups.work-and-job-quality.description}">For many of us, work is
+                    different
+                    in the digital economy. Fewer physically demanding jobs and more
+                    desk-workers is changing employee relationships, the demands on working conditions, and the
+                    resources
+                    they need to meet them.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.work-and-job-quality.subheader}">Here's how we measured the
+                    effect
+                    digital technology can have on your work and job:</h2>
+                <ul th:utext="#{index.indicators-popups.work-and-job-quality.list}">
+                    <li>Digital technology at work: Share of employed individuals regularly using a computer in their
+                        work
+                    </li>
+                    <li>Digital collaboration: Share of individuals reporting an increase in the ease of collaboration
+                        due
+                        to use of computers, laptops, smartphones, etc.
+                    </li>
+                    <li>Digital autonomy: Share of individuals reporting an increase in independence in organising the
+                        tasks
+                        due to use of computers, laptops, smartphones, etc.
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('health', #{indicator.health}, ~{::#details_health})}">
+            <div id="details_health">
+                <p th:text="#{index.indicators-popups.health.description}">How technology shows up in our life, how
+                    we're
+                    exposed to it, how we use it and what we use it for can
+                    impact our physical and mental health. Our health care systems are digitising medical records,
+                    expanding
+                    virtual healthcare access, and innovating treatment and consultation options with sensors, wearable
+                    technology, and other types of devices.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.health.subheader}">Here's how we measured the effect digital
+                    technology can have on your health:</h2>
+
+                <ul th:utext="#{index.indicators-popups.health.list}">
+                    <li>Virtual healthcare: Individuals using telemedicine or teleconsultations</li>
+                    <li>Virtual health information: Share of individuals using the internet to seek health-related
+                        information
+                    </li>
+                    <li>Health-related apps: Share of individuals who have purchased health or fitness apps in the past
+                        3
+                        months
+                    </li>
+                    <li>Health-related digital devices: Share of individuals who have used internet-connected devices to
+                        monitor health or medical care
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('knowledge-and-skills', #{indicator.knowledge-and-skills}, ~{::#details_knowledge-and-skills})}">
+            <div id="details_knowledge-and-skills">
+                <p th:text="#{index.indicators-popups.knowledge-and-skills.description}">The effect of new technologies
+                    may
+                    not be directly visible in terms of lost employment but through
+                    changes in the tasks workers perform and changes in job quality. New technologies can reduce tedious
+                    or
+                    dangerous tasks, but may also leave workers with a higher-paced work environment and improve the
+                    workers' enjoyment at work by allowing them to focus on more complex and interesting tasks. While
+                    the
+                    generative AI, for example, has a potential to support managers' tasks, it may affect the job
+                    quality of
+                    their subordinates with serious ethical challenges and implications for the workplace inclusiveness.
+                    There are many real-world examples of AI-hiring tools that embed human biases against women, people
+                    with
+                    disabilities, and ethnic or racial minorities.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.knowledge-and-skills.subheader}">Here's how we measured the
+                    effect
+                    digital technology can have on our knowledge and skills:</h2>
+                <ul th:utext="#{index.indicators-popups.knowledge-and-skills.list}">
+                    <li>Digital time: Hours spent on digital resources</li>
+                    <li>Digital reskilling: Share of businesses that provided training to develop ICT-related skills in
+                        the
+                        past year
+                    </li>
+                    <li>Digital skills gender gap: Ratio of women having the ICT-related skills needed to cope with more
+                        demanding duties at work relative to men
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('environmental-quality', #{indicator.environmental-quality}, ~{::#details_environmental-quality})}">
+            <div id="details_environmental-quality">
+                <p th:text="#{index.indicators-popups.environmental-quality.description}">Digital life has a growing
+                    impact
+                    on our environment. Direct effects can come from the valuable resources
+                    we use to produce and consume digital products or mine cryptocurrencies. While indirect effects can
+                    come
+                    from how digital technology makes life more resource and energy efficient, and more so every day.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.environmental-quality.subheader}">Here's how we measured the
+                    effect
+                    digital technology can have on the quality of our environment:</h2>
+                <ul th:utext="#{index.indicators-popups.environmental-quality.list}">
+                    <li>Emissions footprint: Carbon dioxide emissions of the information industry relative to other
+                        business
+                        and services industries
+                    </li>
+                    <li>Resource efficiency: Total economy E-waste collection and recycling</li>
+                    <li>Green behaviour: Share of individuals who purchased a digital device due to eco-design</li>
+                </ul>
+            </div>
+        </div>
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('life-satisfaction', #{indicator.life-satisfaction}, ~{::#details_life-satisfaction})}">
+            <div id="details_life-satisfaction">
+                <div th:utext="#{index.indicators-popups.life-satisfaction.description}">New ways of working and
+                    communicating
+                    come with distinct challenges and opportunities. Technology-related
+                    stress or “technostress” is one real example. Knowing what causes it &ndash; IT malfunctions, poor
+                    design,
+                    security breaches, ease of access, constant change &ndash; is how we can help improve mental health,
+                    workplace
+                    and life satisfaction, and boost productivity.
+                    Currently, there is no comparable statistical data we can use to measure the effect of digital
+                    technology on our life satisfaction. That's why we're asking about your digital experiences in our
+                    survey.
+                </div>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('personal-safety', #{indicator.personal-safety}, ~{::#details_personal-safety})}">
+            <div id="details_personal-safety">
+                <p th:text="#{index.indicators-popups.personal-safety.description}">It's natural to want to feel safe in
+                    all
+                    aspects of our lives. Crime, conflict, harassment, and other
+                    challenges to our well-being can harm us in digital life, just as they do in the real world. We need
+                    to
+                    know how to protect ourselves and have the right regulations and security technologies working
+                    together
+                    to protect our personal data.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.personal-safety.subheader}">Here's how we measured the effect
+                    digital
+                    technology can have on your personal safety:</h2>
+                <ul th:utext="#{index.indicators-popups.personal-safety.list}">
+                    <li>Personal data protection: Share of individuals who have experienced abuse of personal
+                        information or
+                        privacy violations online
+                    </li>
+                    <li>Cyber-security readiness: Share of individuals who have caught a virus or other computer
+                        infections
+                    </li>
+                    <li>Sensitive data risks: Share of individuals not buying online due to payment security concerns
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('work-life-balance', #{indicator.work-life-balance}, ~{::#details_work-life-balance})}">
+            <div id="details_work-life-balance">
+                <p th:text="#{index.indicators-popups.work-life-balance.description}">Our ability to connect anywhere,
+                    at
+                    any
+                    moment, has changed how we experience time, blurring the lines
+                    between our personal lives, work or in the classroom. It can place strains on how we balance work
+                    and
+                    home, our studies and our family, and other parts we value in life.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.work-life-balance.subheader}">Here's how we measured the effect
+                    digital
+                    technology can have on your work-life balance:</h2>
+                <ul th:utext="#{index.indicators-popups.work-life-balance.list}">
+                    <li>Hybrid work: Share of individuals who sometimes or usually telework
+                    <li>Irregular working hours induced by digital technologies: Share of individuals reporting an
+                        increase
+                        in irregular working hours due to use of computers, laptops, smartphones, etc.
+                    <li>Online screen time: Share of children using the internet
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('social-connections', #{indicator.social-connections}, ~{::#details_social-connections})}">
+            <div id="details_social-connections">
+                <p th:text="#{index.indicators-popups.social-connections.description}">Television and the telephone
+                    changed
+                    the way we connect with each other. And it's the same for new and
+                    emerging digital technologies with many people continuing to debate the quality and quantity of our
+                    social connections in the digital world.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.social-connections.subheader}">Here's how we measured the effect
+                    digital technology can have on your social connections:</h2>
+                <ul th:utext="#{index.indicators-popups.social-connections.list}">
+                    <li>Social media inequality: Ratio of social media usage of the top 20% income quintile relative to
+                        the
+                        bottom 20%
+                    <li>Social media risks: Children experiencing cyberbullying
+                </ul>
+
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/indicator-info-details :: indicator-info-details('civic-engagement', #{indicator.civic-engagement}, ~{::#details_civic-engagement})}">
+            <div id="details_civic-engagement">
+                <p th:text="#{index.indicators-popups.civic-engagement.description}">Digital technologies create new
+                    ways
+                    for people to protest, advocate, receive and share information, and
+                    access public services. The internet has brought public and private entities closer to the citizens
+                    and
+                    clients they serve. But people need the skills and tools to know what and who they can trust.
+                </p>
+                <div class="hr"></div>
+                <h2 th:text="#{index.indicators-popups.civic-engagement.subheader}">Here's how we measured the effect
+                    digital technology can have on our engagement as citizens:</h2>
+                <ul th:utext="#{index.indicators-popups.civic-engagement.list}">
+                    <li>Online public consultation: Share of individuals using the Internet for visiting or interacting
+                        with
+                        public authorities' websites
+                    <li>Exposure to misinformation: Share of individuals who have seen untrue or doubtful information or
+                        content on the internet news sites or social media
+                    <li>Online government readiness: Share of individuals who had difficulties when using a website or
+                        app
+                        of public authorities
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script th:src="@{/vendor/dotlottie-wc/dist/dotlottie-wc.js}" th:type="module"></script>
+    <script th:src="@{/js/indicators-circle.js(v=${@environment.getProperty('build.version')})}" th:type="module"></script>
+</th:block>
+</body>
+</html>

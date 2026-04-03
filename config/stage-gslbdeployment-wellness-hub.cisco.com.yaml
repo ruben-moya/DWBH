@@ -1,0 +1,70 @@
+﻿apiVersion: cae.openshift.com/v1
+kind: GSLBDeployment
+metadata:
+  name: wellness-hub-stage.cisco.com
+  namespace: oecd-wellness-hub
+spec:
+  globalHostname: wellness-hub-stage.cisco.com
+  healthProbe:
+    port: 443
+    successRetries: 1
+    retries: 3
+    requestType: GET
+    downTimeInSeconds: 30
+    url: /gslb-probe
+    intervalInSeconds: 20
+    httpResponseCode: 200
+    protocol: HTTPS
+    responseTimeoutInSeconds: 15
+  persistenceType: SourceIP
+  resetPersistence: false
+  routingAlgorithm: RTT
+  ssoAuthConfig:
+    contexts:
+      - context: /gslb-probe
+        contextMatch: exact
+        policyType: public
+      - context: /
+        contextMatch: prefix
+        policyType: web
+    policy:
+      web:
+        allow:
+          - paths:
+              - path: /
+                pathMatch: prefix
+            when:
+              - kind: accessLevel
+                values:
+                  - '4'
+          - paths:
+              - path: /
+                pathMatch: prefix
+            when:
+              - kind: emailId
+                values:
+                  - someone@cisco.com
+    provider:
+      cors: application
+      idp: okta
+      sso: platform
+  targets:
+    - serviceName: oecd-wellness-hub-stage-svc
+      enable: true
+      projectName: oecd-wellness-hub
+      name: wellness-hub-stage-rcdn
+      globalRouteName: wellness-hub-stage-rcdn-gslb
+      targetPort: web
+      failoverMode: active
+      weight: 100
+      cluster: cae-prd-rcdn2
+    - serviceName: oecd-wellness-hub-stage-svc
+      enable: true
+      projectName: oecd-wellness-hub
+      name: wellness-hub-stage-rtp
+      globalRouteName: wellness-hub-stage-rtp-gslb
+      targetPort: web
+      failoverMode: active
+      weight: 100
+      cluster: cae-prd-rtp
+  timeout: 60

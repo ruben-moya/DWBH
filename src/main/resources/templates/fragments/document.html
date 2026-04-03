@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html
+        class="no-js"
+        th:lang="${#locale.language}"
+        dir="ltr"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns="http://www.w3.org/1999/html">
+<head th:fragment="head(title, links, meta, conversionPage)">
+    <th:block th:replace="~{fragments/trackers::google_pixel}"/>
+    <th:block th:if="${conversionPage == true}">
+        <th:block th:replace="~{fragments/trackers::google_pixel_conversion}"/>
+    </th:block>
+    <meta charset="utf-8"/>
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, indexifembedded"/>
+    <th:block th:replace="${meta}"/>
+    <title th:replace="${title}">OECD Wellness Hub</title>
+    <style th:if="${canInteractWithParentFrame}" id="in-iframe-styles">
+        html, body {
+            overflow: hidden;
+        }
+    </style>
+    <script th:inline="javascript">
+        window.canInteractWithParentFrame = /*[[${canInteractWithParentFrame}]]*/ false;
+        window.buildVersion = /*[[${@environment.getProperty('build.version')}]]*/ 'unknown';
+        window.sessionId = /*[[${sessionId}]]*/ null;
+    </script>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}"/>
+    <link rel="stylesheet" th:href="@{/css/global/global.css(v=${@environment.getProperty('build.version')})}"/>
+    <!--/* Per-page placeholder for additional links */-->
+    <th:block th:replace="${links}"/>
+    <th:block th:replace="~{fragments/trackers::meta_pixel}"/>
+</head>
+<body>
+
+<div class="content" th:fragment="backToTop()">
+    <a id="back-to-top" href="#top" class="back-to-top is-hidden" th:title="#{back-to-top}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="03">
+                <path id="Vector" d="M20 15L12 7L4 15" stroke="white" stroke-width="1.5" stroke-linecap="square"/>
+            </g>
+        </svg>
+    </a>
+</div>
+
+<div class="content" th:fragment="modalConfirmation()">
+    <div class="modal-layer">
+
+    </div>
+    <div class="modal-container">
+        <div class="modal" role="alert" aria-modal="true">
+            <button class="close" aria-label="Close" th:title="#{survey.leave-confirmation.close}"
+                    data-action="close">
+                <img th:src="@{/images/icon-close-black.svg}" th:alt="#{survey.leave-confirmation.close}" width="40"
+                     height="40"/>
+            </button>
+            <div class="modal-inner">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <p th:utext="#{survey.leave-confirmation.message}">Are you sure you want to leave?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="button button--secondary" th:text="#{survey.leave-confirmation.cancel}"
+                                data-action="cancel">Cancel
+                        </button>
+                        <button class="button button--primary" th:text="#{survey.leave-confirmation.confirm}"
+                                data-action="confirm">Confirm
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:fragment="scripts(scripts)">
+    <script th:src="@{/vendor/rxjs.umd.min.js}"></script>
+    <script type="module" th:src="@{/js/global/app.js(v=${@environment.getProperty('build.version')})}"></script>
+    <!--/* Per-page placeholder for additional scripts */-->
+    <th:block th:replace="${scripts}"/>
+</th:block>
+</body>
+</html>

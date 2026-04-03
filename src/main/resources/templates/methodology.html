@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ fragments/document :: head(~{::title},~{::link},~{::meta}, false)}">
+    <title>Methodology</title>
+    <link rel="stylesheet" th:href="@{/css/methodology.css(v=${@environment.getProperty('build.version')})}"/>
+    <meta name="description"
+          content="The Digital Well-being Survey collects data about digital behaviours and experiences, combining it with existing research to predict the impact of technology on people’s lives."/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" th:text="#{breadcrumb.home}">Well-being Hub</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="#{methodology.title}">Methodology</li>
+        </ol>
+    </nav>
+</div>
+
+
+<div class="content">
+    <h1 class="title-300" th:text="#{methodology.content-1.subheader}">Methodology: Survey</h1>
+    <p th:text="#{methodology.content-1.p1}">Our Digital Well-being Survey asks people how they interact with digital
+        technology. By collecting evidence about
+        people’s digital behaviours and experiences in real-time and in detail, we can start to address blind spots in
+        how we explain the inequalities and opportunities of digital life for different types of people.</p>
+</div>
+<div class="icons-row">
+    <dotlottie-wc class="icons-row-animation" th:src="@{/animations/animated-icons-row.json}">
+    </dotlottie-wc>
+</div>
+<div class="content">
+    <div class="items-grid">
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-1.grid-1.title}">Global standards</h2>
+            <ul th:utext="#{methodology.content-1.grid-1.list}">
+                <li>Survey design follows OECD’s global statistical standards, particularly its Guidelines on Measuring
+                    Subjective Well-being.
+                <li>Detailed review of similar surveys and best practices from OECD national statistical offices
+                    informed questions and response options.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-1.grid-2.title}">Survey mode</h2>
+            <ul th:utext="#{methodology.content-1.grid-2.list}">
+                <li>Standardized online survey tool.
+                <li>Limited risk of potential biases because of indirect questioning techniques, adjusting scale
+                    formatting,
+                    neutral wording, anonymity, and confidentiality that obscure any connections between responses and
+                    potentially sensitive or socially charged issues.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-1.grid-3.title}">Question order</h2>
+            <ul th:utext="#{methodology.content-1.grid-3.list}">
+                <li>Survey introduces questions upfront on some loaded topics like mental health or overall life
+                    satisfaction to balance out potential order effects.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-1.grid-4.title}">Response scales</h2>
+            <ul th:utext="#{methodology.content-1.grid-4.list}">
+                <li>The survey combines a range of different types of response scales (e.g. 11-point numerical scales,
+                    labelled Likert scales, binary response options).
+                <li>This approach might make the survey harder to complete, but the results will compare better with
+                    international surveys and global statistical standards on similar topics.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-1.grid-5.title}">Survey length</h2>
+            <ul th:utext="#{methodology.content-1.grid-5.list}">
+                <li>Respondents can complete the survey in 10-15 minutes.
+                <li>Survey balances response burden, response rate, and comprehension to capture well-being outcomes
+                    connected to technology.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-1.grid-6.title}">Respondent privacy</h2>
+            <ul th:utext="#{methodology.content-1.grid-6.list}">
+                <li>OECD protects the personal data it processes according to its Personal Data Protection rules.
+                <li>The survey doesn’t collect or retain any information that can identify respondents.
+            </ul>
+        </section>
+    </div>
+    <h1 class="title-300" th:text="#{methodology.content-2.subheader}">Methodology: Indicators</h1>
+    <p th:text="#{methodology.content-2.p1}">We select our indicators from a global set that capture the statistics of
+        digital life and draw on scientific
+        research to predict the impact on everyday lives. When it makes sense to do so, we extend the indicators beyond
+        national averages to different groups of people, sectors of the economy, and sub-national regions. This helps us
+        capture some of the links between well-being dimensions.</p>
+</div>
+<div class="icons-row">
+    <dotlottie-wc class="icons-row-animation" th:src="@{/animations/animated-icons-row.json}">
+    </dotlottie-wc>
+</div>
+<div class="content">
+    <div class="items-grid">
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-2.grid-1.title}">Relevance</h2>
+            <ul th:utext="#{methodology.content-2.grid-1.list}">
+                <li>This is about figuring out how the statistics meet the current and potential needs of visitors to
+                    the Hub. We’ve assessed this using the main issues and trends for new technologies we identified in
+                    similar OECD work and academic research. It’s a qualitative assessment, looking at the value that
+                    data contributes through a careful evaluation and selection of basic data to balance the right range
+                    of indicators with the well-being dimensions relevant to digital life.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-2.grid-2.title}">Accuracy</h2>
+            <ul th:utext="#{methodology.content-2.grid-2.list}">
+                <li>We work out if the indicators measure what they’re supposed to measure. Objectivity and credibility
+                    of the indicator’s source is important, especially in helping Hub visitors derive confidence from
+                    its reputation and analytical soundness.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-2.grid-3.title}">Comparability</h2>
+            <ul th:utext="#{methodology.content-2.grid-3.list}">
+                <li>We measure the impact of applying statistical concepts and measurement tools and procedures when we
+                    compare geographical areas, non-geographical domains, or over time. We can also complement official
+                    statistics with relevant, pre-validated non-official data.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-2.grid-4.title}">Timeliness</h2>
+            <ul th:utext="#{methodology.content-2.grid-4.list}">
+                <li>This is how much time passes between an event and getting access to the information describing it.
+                    Although similar, punctuality is the lag between the data’s expected and actual release dates. Both
+                    ideas describe an indicator’s ability to capture the relevance of the event, important when we need
+                    to report the most pressing interests of digitalisation on people’s lives.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-2.grid-5.title}">Coherence</h2>
+            <ul th:utext="#{methodology.content-2.grid-5.list}">
+                <li>We combine and use data in different ways, so we need to explain any clashes and overlaps between
+                    concepts or data. For example, if two indicators cover the same event, then we’d need to reconcile
+                    the differences in time of recording, valuation, and coverage. We identify and validate the Hub’s
+                    indicators with analytical and measurement frameworks and indicators from the OECD, Eurostat, and
+                    other organisations.
+            </ul>
+        </section>
+        <section class="item">
+            <h2 class="item__title" th:text="#{methodology.content-2.grid-6.title}">Interpretability</h2>
+            <ul th:utext="#{methodology.content-2.grid-6.list}">
+                <li>The indicators should be useful, informative, and relevant to multiple audiences, so we make sure
+                    it’s as easy as possible for the different people involved to visualise and communicate the data. We
+                    provide clear descriptions of the indicators and underlying statistics to help Hub visitors
+                    understand, use, and analyse the data properly.
+            </ul>
+        </section>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/document :: backToTop()}">
+</th:block>
+<th:block th:replace="~{ fragments/document :: scripts(~{::script})}">
+    <script th:src="@{/vendor/dotlottie-wc/dist/dotlottie-wc.js}" type="module"></script>
+
+    <script type="module" th:src="@{/js/methodology.js(v=${@environment.getProperty('build.version')})}"></script>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<flow xmlns="http://www.springframework.org/schema/webflow"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.springframework.org/schema/webflow
+                          http://www.springframework.org/schema/webflow/spring-webflow.xsd"
+      start-state="showQuestion"
+>
+    <on-start>
+        <set name="flowScope.sessionId" value="surveyFlowHandler.assertSessionId()"/>
+        <evaluate expression="surveyFlowHandler.createSurveyResponseDocument()"
+                  result="flowScope.surveyResponseDocument"/>
+        <evaluate expression="surveyFlowHandler.getSurveyQuestions()" result="flowScope.surveyQuestionsModel"/>
+        <evaluate expression="surveyFlowHandler.getProfileQuestions()" result="flowScope.profileQuestions"/>
+        <set name="flowScope.canInteractWithParentFrame" value="surveyFlowHandler.getCanInteractWithParentFrame()"/>
+    </on-start>
+    <!-- State that displays the current question -->
+    <view-state id="showQuestion" view="../templates/survey/question" model="surveyQuestionAnswer" redirect="true">
+        <on-entry>
+            <evaluate
+                    expression="surveyFlowHandler.createAnswerModel(flowScope.surveyQuestionsModel.getCurrentQuestion())"
+                    result="viewScope.surveyQuestionAnswer"/>
+        </on-entry>
+        <transition on="next" to="hasQuestionToShow" bind="true" validate="true" history="invalidate">
+            <evaluate
+                    expression="surveyFlowHandler.saveAnswer(surveyResponseDocument, viewScope.surveyQuestionAnswer, flowScope.surveyQuestionsModel)"
+                    result="flowScope.surveyResponseDocument"/>
+            <evaluate expression="flowScope.surveyQuestionsModel.nextQuestion(surveyResponseDocument)"/>
+        </transition>
+    </view-state>
+
+    <!-- Profile questions -->
+    <view-state id="showProfileQuestions" view="../templates/survey/profile" model="profileQuestionAnswers"
+                redirect="true">
+        <on-entry>
+            <evaluate expression="surveyFlowHandler.createAnswersModel(flowScope.profileQuestions)"
+                      result="viewScope.profileQuestionAnswers"/>
+            <set name="viewScope.downloadToken" value="null "/>
+        </on-entry>
+        <transition on="submit" to="endSurvey" bind="true" validate="true" history="invalidate">
+            <set name="viewScope.downloadToken"
+                 value="T(com.cisco.gctechops.wellnesshub.utils.TokenGenerator).generateToken()"/>
+            <evaluate
+                    expression="surveyFlowHandler.saveProfileAnswers(surveyResponseDocument, viewScope.profileQuestionAnswers, viewScope.downloadToken)"
+                    result="flowScope.surveyResponseDocument"/>
+            <evaluate
+                    expression="surveyFlowHandler.saveDataIntoSession(surveyResponseDocument.getId(), viewScope.downloadToken)"/>
+
+        </transition>
+    </view-state>
+
+    <decision-state id="hasQuestionToShow">
+        <if test="flowScope.surveyQuestionsModel.hasQuestionToShow()" then="showQuestion" else="showProfileQuestions"/>
+    </decision-state>
+
+    <!-- End state -->
+    <end-state id="endSurvey"/>
+</flow>

@@ -1,0 +1,221 @@
+:host {
+    display: block;
+    --bar-height: 15px;
+    --reference-location-size: 10px;
+    min-height: 100px;
+}
+
+:host * {
+    box-sizing: border-box;
+}
+
+.indicator-visualization {
+    padding: 30px 0;
+}
+
+.stats {
+    position: relative;
+
+    background-color: #ddd;
+    min-height: var(--bar-height);
+}
+
+.primary-location {
+    height: var(--bar-height);
+    width: 0;
+    transition: width 0.5s ease-in-out;
+    position: relative;
+}
+
+.primary-location[data-has-value="true"] {
+    border-radius: 4px;
+    background-color: #007bff;
+}
+
+.dimension-knowledge-and-skills .primary-location[data-has-value="true"],
+.dimension-knowledge-and-skills .median {
+    background-color: var(--Colors-Color-04, #7FAC3E);
+}
+
+.dimension-work-and-job-quality .primary-location[data-has-value="true"],
+.dimension-work-and-job-quality .median {
+    background-color: var(--Colors-Color-02, #197EBE);
+}
+
+.dimension-work-life-balance .primary-location[data-has-value="true"],
+.dimension-work-life-balance .median {
+    background-color: var(--Colors-Color-08, #982825);
+}
+
+.dimension-health .primary-location[data-has-value="true"],
+.dimension-health .median {
+    background-color: var(--Colors-Color-03, #7E3874);
+}
+
+.dimension-social-connections .primary-location[data-has-value="true"],
+.dimension-social-connections .median {
+    background-color: var(--Colors-Color-09, #DA4C60);
+}
+
+.dimension-civic-engagement .primary-location[data-has-value="true"],
+.dimension-civic-engagement .median {
+    background-color: var(--Colors-Color-10, #DDA900);
+}
+
+.dimension-environmental-quality .primary-location[data-has-value="true"],
+.dimension-environmental-quality .median {
+    background-color: var(--Colors-Color-05, #21A454);
+}
+
+.dimension-personal-safety .primary-location[data-has-value="true"],
+.dimension-personal-safety .median {
+    background-color: var(--Colors-Color-07, #606060);
+}
+
+.dimension-digital-infrastructure .primary-location[data-has-value="true"],
+.dimension-digital-infrastructure .median {
+    background-color: var(--Colors-Color-01, #00BCEB);
+}
+
+.min,
+.max,
+.mean,
+.median {
+    position: absolute;
+    bottom: 0;
+    width: 3px;
+    height: calc(var(--bar-height) + 10px);
+}
+
+.min {
+    left: 0;
+
+}
+
+.max {
+    right: 0;
+
+}
+
+.mean {
+
+    display: none;
+}
+
+.median {
+
+}
+
+.min::after,
+.max::after,
+.mean::after,
+.median::after,
+.primary-location::after {
+    position: absolute;
+    white-space: nowrap;
+}
+
+.min::after {
+    transform: translate(0, -45%);
+    top: 0;
+    left: 0;
+    content: attr(data-text);
+}
+
+.max::after {
+    transform: translate(0, -45%);
+    top: 0;
+    right: 0;
+    content: attr(data-text);
+}
+
+.mean::after {
+    bottom: 0;
+    left: 0;
+    transform: translate(0, 100%);
+    content: attr(data-text);
+}
+
+.median::after {
+    top: 0;
+    left: 0;
+    transform: translate(0, -100%);
+    content: attr(data-text);
+}
+
+.primary-location[data-text]::after {
+    top: -2px;
+    left: 5px;
+    padding: 2px;
+    content: attr(data-text);
+    line-height: var(--bar-height);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    display: block;
+    border-radius: 3px;
+    z-index: 12;
+}
+.primary-location[data-text=""]::after {
+    display: none;
+}
+
+.min::after, .max::after, .mean::after, .median::after, .reference-location::before, .primary-location::after {
+    font-size: 12px;
+}
+
+.reference-location[data-has-value="true"] {
+    z-index: 1;
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: var(--reference-location-size) solid transparent;
+    border-right: var(--reference-location-size) solid transparent;
+    border-bottom: var(--reference-location-size) solid var(--Midnight-blue, #101D40);
+}
+
+.reference-location[data-has-value="true"]::before {
+    position: absolute;
+    white-space: nowrap;
+    padding: 6px;
+    transform: translate(-50%, var(--reference-location-size));
+    top: 0;
+    content: attr(data-text);
+    border-radius: 4px;
+    background: var(--Midnight-blue, #101D40);
+    color: white;
+}
+
+.no-data .min, .no-data .max, .no-data .mean, .no-data .median {
+    display: none;
+}
+
+.query-info {
+    font-size: 12px;
+    font-family: monospace;
+    background-color: #ddd;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    word-break: break-all;
+    height: 80px;
+    overflow: hidden;
+    display: none;
+}
+
+.error-message {
+    display: none;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: #E20000;
+    color: #FFF;
+    text-align: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%; /* 16.8px */
+}
